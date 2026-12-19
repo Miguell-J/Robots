@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 462" width="1260" height="462">
+<rect width="100%" height="100%" fill="#f7f6f3"/>
+<g font-family="sans-serif" fill="#25262a" text-anchor="middle">
+<text x="630" y="42" font-size="23" font-weight="600">RB-008    /    Margem estática em piso plano</text>
+<text x="630" y="73" font-size="16" font-weight="400">Vista superior com a frente para cima. O ponto central indica a projeção do centro de massa.</text>
+<polygon points="341.33,139.47 78.67,139.47 59.09,235.00 78.67,330.53 341.33,330.53 360.91,235.00" fill="#efdee1" stroke="#921837" stroke-width="2"/>
+<path d="M210.0,231.04839752890123 L210.0,139.4740000377277" stroke="#25262a" stroke-dasharray="5 3" stroke-width="2"/>
+<circle cx="210.0" cy="231.04839752890123" r="6" fill="#25262a"/>
+<circle cx="78.66941278499587" cy="139.4740000377277" r="7" fill="#921837"/>
+<text x="78.66941278499587" y="123.4740000377277" font-size="14" font-weight="400">L1</text>
+<circle cx="59.08600000000001" cy="235.00000035192033" r="7" fill="#921837"/>
+<text x="36.08600000000001" y="240.00000035192033" font-size="14" font-weight="400">L2</text>
+<circle cx="78.66941268549701" cy="330.52599981884657" r="7" fill="#921837"/>
+<text x="78.66941268549701" y="356.52599981884657" font-size="14" font-weight="400">L3</text>
+<circle cx="341.33058721500413" cy="139.4740000377277" r="7" fill="#921837"/>
+<text x="341.33058721500413" y="123.4740000377277" font-size="14" font-weight="400">R1</text>
+<circle cx="360.914" cy="235.00000035192033" r="7" fill="#921837"/>
+<text x="383.914" y="240.00000035192033" font-size="14" font-weight="400">R2</text>
+<circle cx="341.33058731450296" cy="330.52599981884657" r="7" fill="#921837"/>
+<text x="341.33058731450296" y="356.52599981884657" font-size="14" font-weight="400">R3</text>
+<text x="210" y="393" font-size="18" font-weight="400">Seis apoios</text>
+<text x="210" y="429" font-size="27" font-weight="600">750,6 mm</text>
+<polygon points="498.67,139.47 498.67,330.53 780.91,235.00" fill="#efdee1" stroke="#921837" stroke-width="2"/>
+<path d="M630.0,231.04839752890123 L644.3104040058154,188.7663585215461" stroke="#25262a" stroke-dasharray="5 3" stroke-width="2"/>
+<circle cx="630.0" cy="231.04839752890123" r="6" fill="#25262a"/>
+<circle cx="498.66941278499587" cy="139.4740000377277" r="7" fill="#921837"/>
+<text x="498.66941278499587" y="123.4740000377277" font-size="14" font-weight="400">L1</text>
+<circle cx="479.086" cy="235.00000035192033" r="7" fill="#bdbcb9"/>
+<text x="456.086" y="240.00000035192033" font-size="14" font-weight="400">L2</text>
+<circle cx="498.66941268549704" cy="330.52599981884657" r="7" fill="#921837"/>
+<text x="498.66941268549704" y="356.52599981884657" font-size="14" font-weight="400">L3</text>
+<circle cx="761.3305872150041" cy="139.4740000377277" r="7" fill="#bdbcb9"/>
+<text x="761.3305872150041" y="123.4740000377277" font-size="14" font-weight="400">R1</text>
+<circle cx="780.914" cy="235.00000035192033" r="7" fill="#921837"/>
+<text x="803.914" y="240.00000035192033" font-size="14" font-weight="400">R2</text>
+<circle cx="761.330587314503" cy="330.52599981884657" r="7" fill="#bdbcb9"/>
+<text x="761.330587314503" y="356.52599981884657" font-size="14" font-weight="400">R3</text>
+<text x="630" y="393" font-size="18" font-weight="400">Tripé A</text>
+<text x="630" y="429" font-size="27" font-weight="600">365,9 mm</text>
+<polygon points="1181.33,330.53 1181.33,139.47 899.09,235.00" fill="#efdee1" stroke="#921837" stroke-width="2"/>
+<path d="M1050.0,231.04839752890123 L1035.6895959941846,188.7663585215461" stroke="#25262a" stroke-dasharray="5 3" stroke-width="2"/>
+<circle cx="1050.0" cy="231.04839752890123" r="6" fill="#25262a"/>
+<circle cx="918.6694127849959" cy="139.4740000377277" r="7" fill="#bdbcb9"/>
+<text x="918.6694127849959" y="123.4740000377277" font-size="14" font-weight="400">L1</text>
+<circle cx="899.086" cy="235.00000035192033" r="7" fill="#921837"/>
+<text x="876.086" y="240.00000035192033" font-size="14" font-weight="400">L2</text>
+<circle cx="918.669412685497" cy="330.52599981884657" r="7" fill="#bdbcb9"/>
+<text x="918.669412685497" y="356.52599981884657" font-size="14" font-weight="400">L3</text>
+<circle cx="1181.330587215004" cy="139.4740000377277" r="7" fill="#921837"/>
+<text x="1181.330587215004" y="123.4740000377277" font-size="14" font-weight="400">R1</text>
+<circle cx="1200.914" cy="235.00000035192033" r="7" fill="#bdbcb9"/>
+<text x="1223.914" y="240.00000035192033" font-size="14" font-weight="400">R2</text>
+<circle cx="1181.330587314503" cy="330.52599981884657" r="7" fill="#921837"/>
+<text x="1181.330587314503" y="356.52599981884657" font-size="14" font-weight="400">R3</text>
+<text x="1050" y="393" font-size="18" font-weight="400">Tripé B</text>
+<text x="1050" y="429" font-size="27" font-weight="600">365,9 mm</text>
+</g></svg>

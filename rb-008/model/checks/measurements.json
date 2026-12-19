@@ -1,0 +1,59 @@
+{
+  "section_mm": {
+    "right_upper_arm": [
+      172.39,
+      157.91
+    ],
+    "right_forearm": [
+      179.85,
+      176.6
+    ],
+    "leg_R1_femur": [
+      123.41,
+      130.42
+    ],
+    "leg_R1_tibia": [
+      147.42,
+      87.38
+    ],
+    "foot": [
+      216.0,
+      162.0
+    ]
+  },
+  "non_arm_physics_equal": true,
+  "arm_segments_old_mm": [
+    278.8888667552006,
+    275.5376562286905
+  ],
+  "arm_segments_mm": [
+    459.79234443387594,
+    457.1968941276832
+  ],
+  "arm_change_pct": 65.39418670419603,
+  "raised_vertical_bound_mm": 64.024,
+  "boxes": 112,
+  "triangles": 239980,
+  "foot_min_z_mm": [
+    1.2789769243681803e-13,
+    0.0,
+    0.0,
+    1.2789769243681803e-13,
+    0.0,
+    0.0
+  ],
+  "vertical_bound_mm": -336.674,
+  "size_mm": [
+    1781.46,
+    2690.0,
+    1861.0
+  ],
+  "max_outside_mm": 49.7316,
+  "min_sampled_arm_base_bound_mm": 109.14893564111117,
+  "contacts_low90": 2,
+  "contacts_other_nonadjacent": 0,
+  "contacts_adjacent_neutral": 65,
+  "box_contacts_low90": 2,
+  "box_contacts_other_nonadjacent": 0,
+  "box_contacts_adjacent_neutral": 0
+}

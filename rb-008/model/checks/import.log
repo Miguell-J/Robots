@@ -1,0 +1,4 @@
+MuJoCo C 3.3.0, no integration
+direct nq=24 nv=24 geoms=112 mass=37.5000000000 contacts=0
+floating nq=31 nv=30 geoms=112 mass=84.8900000000 contacts=0
+pelvis 47.39000000 kg z=0.73000000, subtree COM (0.032390184 -0.000000000 0.883874320)

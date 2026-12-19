@@ -1,0 +1,1151 @@
+{
+  "neutral": {
+    "posture": "neutral",
+    "mass_kg": 84.89,
+    "feet_m": {
+      "leg_L1_foot": [
+        0.7829999996907565,
+        1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_L2_foot": [
+        -2.884593014451653e-09,
+        1.2369999999999999,
+        0.0
+      ],
+      "leg_L3_foot": [
+        -0.7829999985151358,
+        1.0764802238893687,
+        0.0
+      ],
+      "leg_R1_foot": [
+        0.7829999996907565,
+        -1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_R2_foot": [
+        -2.884593014451653e-09,
+        -1.2369999999999999,
+        0.0
+      ],
+      "leg_R3_foot": [
+        -0.7829999985151358,
+        -1.0764802238893687,
+        0.0
+      ]
+    },
+    "com_m": [
+      0.03239018418933413,
+      1.961755845138102e-17,
+      0.883874320104121
+    ],
+    "gravity_m_s2": 9.81,
+    "six_feet": {
+      "support_margin_mm": 750.6098155014224,
+      "force_residual_N_Nm": [
+        1.1368683772161603e-13,
+        -1.7763568394002505e-14,
+        4.050648705344884e-14
+      ],
+      "max_utilization": 0.22590773431037497,
+      "normal_forces_N": {
+        "leg_L1_foot": 144.5366577445058,
+        "leg_L2_foot": 144.53665774450576,
+        "leg_L3_foot": 127.31213451098859,
+        "leg_R1_foot": 144.5366577445058,
+        "leg_R2_foot": 144.53665774450576,
+        "leg_R3_foot": 127.31213451098854
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 81.32678435173499,
+        "leg_L1_tibia_joint": 37.613428904585156,
+        "leg_L1_foot_joint": 0.7007841790010176,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 81.32678435173499,
+        "leg_L2_tibia_joint": 37.61342890458515,
+        "leg_L2_foot_joint": 0.700784179001014,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 69.35574070444059,
+        "leg_L3_tibia_joint": 32.6183171668652,
+        "leg_L3_foot_joint": 0.6146615628334475,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 81.32678435173499,
+        "leg_R1_tibia_joint": 37.613428904585156,
+        "leg_R1_foot_joint": 0.7007841790010176,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 81.32678435173499,
+        "leg_R2_tibia_joint": 37.61342890458515,
+        "leg_R2_foot_joint": 0.700784179001014,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 69.35574070444056,
+        "leg_R3_tibia_joint": 32.61831716686518,
+        "leg_R3_foot_joint": 0.6146615628334474
+      }
+    },
+    "tripod_A": {
+      "support_margin_mm": 365.8859291229308,
+      "force_residual_N_Nm": [
+        0.0,
+        -3.907985046680551e-14,
+        9.734990591425685e-14
+      ],
+      "max_utilization": 0.6949517987888768,
+      "normal_forces_N": {
+        "leg_L1_foot": 239.86260629729927,
+        "leg_L2_foot": 0.0,
+        "leg_L3_foot": 205.41355939379116,
+        "leg_R1_foot": 0.0,
+        "leg_R2_foot": 387.49473430890964,
+        "leg_R3_foot": 0.0
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 147.57831859592642,
+        "leg_L1_tibia_joint": 65.25795398489524,
+        "leg_L1_foot_joint": 1.1774139217649777,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": -19.126192780696503,
+        "leg_L2_tibia_joint": -4.302201841321501,
+        "leg_L2_foot_joint": -0.02189910972149949,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 123.6362309979884,
+        "leg_L3_tibia_joint": 55.26773038287794,
+        "leg_L3_foot_joint": 1.0051686872474632,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": -19.1261927806965,
+        "leg_R1_tibia_joint": -4.3022018413215,
+        "leg_R1_foot_joint": -0.021899109721500127,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 250.18264756399566,
+        "leg_R2_tibia_joint": 108.07127110826222,
+        "leg_R2_foot_joint": 1.9155745618230073,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": -19.126192780696506,
+        "leg_R3_tibia_joint": -4.3022018413215015,
+        "leg_R3_foot_joint": -0.02189910972149993
+      }
+    },
+    "tripod_B": {
+      "support_margin_mm": 365.8859291229308,
+      "force_residual_N_Nm": [
+        0.0,
+        -1.7763568394002505e-14,
+        -7.318035066816719e-14
+      ],
+      "max_utilization": 0.6949517987888768,
+      "normal_forces_N": {
+        "leg_L1_foot": 0.0,
+        "leg_L2_foot": 387.49473430890964,
+        "leg_L3_foot": 0.0,
+        "leg_R1_foot": 239.86260629729927,
+        "leg_R2_foot": 0.0,
+        "leg_R3_foot": 205.41355939379113
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": -19.1261927806965,
+        "leg_L1_tibia_joint": -4.3022018413215,
+        "leg_L1_foot_joint": -0.021899109721500127,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 250.18264756399566,
+        "leg_L2_tibia_joint": 108.07127110826222,
+        "leg_L2_foot_joint": 1.9155745618230073,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": -19.126192780696506,
+        "leg_L3_tibia_joint": -4.3022018413215015,
+        "leg_L3_foot_joint": -0.02189910972149993,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 147.57831859592642,
+        "leg_R1_tibia_joint": 65.25795398489524,
+        "leg_R1_foot_joint": 1.1774139217649777,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": -19.126192780696503,
+        "leg_R2_tibia_joint": -4.302201841321501,
+        "leg_R2_foot_joint": -0.02189910972149949,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 123.63623099798838,
+        "leg_R3_tibia_joint": 55.26773038287793,
+        "leg_R3_foot_joint": 1.005168687247463
+      }
+    },
+    "arms": {
+      "left_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "left_shoulder_roll_joint": {
+        "gravity_Nm": -2.759758928084302,
+        "limit_Nm": 60.0,
+        "utilization": 0.045995982134738364
+      },
+      "left_upper_arm_joint": {
+        "gravity_Nm": 13.826982461127457,
+        "limit_Nm": 60.0,
+        "utilization": 0.2304497076854576
+      },
+      "left_forearm_joint": {
+        "gravity_Nm": 7.594379620785671,
+        "limit_Nm": 40.0,
+        "utilization": 0.18985949051964177
+      },
+      "left_forearm_roll_joint": {
+        "gravity_Nm": -0.16565470271266763,
+        "limit_Nm": 40.0,
+        "utilization": 0.004141367567816691
+      },
+      "left_wrist_pitch_joint": {
+        "gravity_Nm": 0.44656850542791976,
+        "limit_Nm": 12.0,
+        "utilization": 0.03721404211899331
+      },
+      "left_hand_joint": {
+        "gravity_Nm": -0.18238477254704144,
+        "limit_Nm": 12.0,
+        "utilization": 0.015198731045586786
+      },
+      "left_index_1_joint": {
+        "gravity_Nm": 0.014017033167593547,
+        "limit_Nm": 2.0,
+        "utilization": 0.007008516583796773
+      },
+      "left_index_2_joint": {
+        "gravity_Nm": 0.004697717658724827,
+        "limit_Nm": 2.0,
+        "utilization": 0.0023488588293624135
+      },
+      "left_index_3_joint": {
+        "gravity_Nm": 0.0010381285484832555,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005190642742416277
+      },
+      "left_middle_1_joint": {
+        "gravity_Nm": 0.01591869865909168,
+        "limit_Nm": 2.0,
+        "utilization": 0.00795934932954584
+      },
+      "left_middle_2_joint": {
+        "gravity_Nm": 0.005375645202828573,
+        "limit_Nm": 2.0,
+        "utilization": 0.0026878226014142863
+      },
+      "left_middle_3_joint": {
+        "gravity_Nm": 0.0011891785294383282,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005945892647191641
+      },
+      "left_ring_1_joint": {
+        "gravity_Nm": 0.01486444693748498,
+        "limit_Nm": 2.0,
+        "utilization": 0.00743222346874249
+      },
+      "left_ring_2_joint": {
+        "gravity_Nm": 0.005000675736725356,
+        "limit_Nm": 2.0,
+        "utilization": 0.002500337868362678
+      },
+      "left_ring_3_joint": {
+        "gravity_Nm": 0.0011058990113813607,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005529495056906804
+      },
+      "left_little_1_joint": {
+        "gravity_Nm": 0.011661050146846876,
+        "limit_Nm": 2.0,
+        "utilization": 0.005830525073423438
+      },
+      "left_little_2_joint": {
+        "gravity_Nm": 0.003845581123398305,
+        "limit_Nm": 2.0,
+        "utilization": 0.0019227905616991524
+      },
+      "left_little_3_joint": {
+        "gravity_Nm": 0.0008448290007578458,
+        "limit_Nm": 2.0,
+        "utilization": 0.0004224145003789229
+      },
+      "left_thumb_1_joint": {
+        "gravity_Nm": -0.006671376840130434,
+        "limit_Nm": 2.0,
+        "utilization": 0.003335688420065217
+      },
+      "left_thumb_2_joint": {
+        "gravity_Nm": 0.004290550112616497,
+        "limit_Nm": 2.0,
+        "utilization": 0.0021452750563082483
+      },
+      "right_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "right_shoulder_roll_joint": {
+        "gravity_Nm": 2.759758928084302,
+        "limit_Nm": 60.0,
+        "utilization": 0.045995982134738364
+      },
+      "right_upper_arm_joint": {
+        "gravity_Nm": 13.826982461127457,
+        "limit_Nm": 60.0,
+        "utilization": 0.2304497076854576
+      },
+      "right_forearm_joint": {
+        "gravity_Nm": 7.594379620785671,
+        "limit_Nm": 40.0,
+        "utilization": 0.18985949051964177
+      },
+      "right_forearm_roll_joint": {
+        "gravity_Nm": 0.16565470271266763,
+        "limit_Nm": 40.0,
+        "utilization": 0.004141367567816691
+      },
+      "right_wrist_pitch_joint": {
+        "gravity_Nm": 0.44656850542791976,
+        "limit_Nm": 12.0,
+        "utilization": 0.03721404211899331
+      },
+      "right_hand_joint": {
+        "gravity_Nm": 0.18238477254704144,
+        "limit_Nm": 12.0,
+        "utilization": 0.015198731045586786
+      },
+      "right_index_1_joint": {
+        "gravity_Nm": 0.014017033167593547,
+        "limit_Nm": 2.0,
+        "utilization": 0.007008516583796773
+      },
+      "right_index_2_joint": {
+        "gravity_Nm": 0.004697717658724827,
+        "limit_Nm": 2.0,
+        "utilization": 0.0023488588293624135
+      },
+      "right_index_3_joint": {
+        "gravity_Nm": 0.0010381285484832555,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005190642742416277
+      },
+      "right_middle_1_joint": {
+        "gravity_Nm": 0.01591869865909168,
+        "limit_Nm": 2.0,
+        "utilization": 0.00795934932954584
+      },
+      "right_middle_2_joint": {
+        "gravity_Nm": 0.005375645202828573,
+        "limit_Nm": 2.0,
+        "utilization": 0.0026878226014142863
+      },
+      "right_middle_3_joint": {
+        "gravity_Nm": 0.0011891785294383282,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005945892647191641
+      },
+      "right_ring_1_joint": {
+        "gravity_Nm": 0.01486444693748498,
+        "limit_Nm": 2.0,
+        "utilization": 0.00743222346874249
+      },
+      "right_ring_2_joint": {
+        "gravity_Nm": 0.005000675736725356,
+        "limit_Nm": 2.0,
+        "utilization": 0.002500337868362678
+      },
+      "right_ring_3_joint": {
+        "gravity_Nm": 0.0011058990113813607,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005529495056906804
+      },
+      "right_little_1_joint": {
+        "gravity_Nm": 0.011661050146846876,
+        "limit_Nm": 2.0,
+        "utilization": 0.005830525073423438
+      },
+      "right_little_2_joint": {
+        "gravity_Nm": 0.003845581123398305,
+        "limit_Nm": 2.0,
+        "utilization": 0.0019227905616991524
+      },
+      "right_little_3_joint": {
+        "gravity_Nm": 0.0008448290007578458,
+        "limit_Nm": 2.0,
+        "utilization": 0.0004224145003789229
+      },
+      "right_thumb_1_joint": {
+        "gravity_Nm": -0.006671376840130434,
+        "limit_Nm": 2.0,
+        "utilization": 0.003335688420065217
+      },
+      "right_thumb_2_joint": {
+        "gravity_Nm": 0.004290550112616497,
+        "limit_Nm": 2.0,
+        "utilization": 0.0021452750563082483
+      }
+    }
+  },
+  "raised": {
+    "posture": "raised",
+    "mass_kg": 84.89,
+    "feet_m": {
+      "leg_L1_foot": [
+        0.7829999996907565,
+        1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_L2_foot": [
+        -2.884593014451653e-09,
+        1.2369999999999999,
+        0.0
+      ],
+      "leg_L3_foot": [
+        -0.7829999985151358,
+        1.0764802238893687,
+        0.0
+      ],
+      "leg_R1_foot": [
+        0.7829999996907565,
+        -1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_R2_foot": [
+        -2.884593014451653e-09,
+        -1.2369999999999999,
+        0.0
+      ],
+      "leg_R3_foot": [
+        -0.7829999985151358,
+        -1.0764802238893687,
+        0.0
+      ]
+    },
+    "com_m": [
+      0.03425451660856427,
+      1.961755845138102e-17,
+      0.8991885923208649
+    ],
+    "gravity_m_s2": 9.81,
+    "six_feet": {
+      "support_margin_mm": 748.7454830821922,
+      "force_residual_N_Nm": [
+        0.0,
+        -1.0658141036401503e-14,
+        -7.318035066816719e-14
+      ],
+      "max_utilization": 0.22654573064720915,
+      "normal_forces_N": {
+        "leg_L1_foot": 144.8671306671825,
+        "leg_L2_foot": 144.86713066718247,
+        "leg_L3_foot": 126.65118866563509,
+        "leg_R1_foot": 144.8671306671825,
+        "leg_R2_foot": 144.86713066718247,
+        "leg_R3_foot": 126.65118866563509
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 81.5564630329953,
+        "leg_L1_tibia_joint": 37.7092660521614,
+        "leg_L1_foot_joint": 0.7024365436144012,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 81.5564630329953,
+        "leg_L2_tibia_joint": 37.70926605216139,
+        "leg_L2_foot_joint": 0.7024365436143974,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 68.89638334191991,
+        "leg_L3_tibia_joint": 32.42664287171267,
+        "leg_L3_foot_joint": 0.61135683360668,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 81.5564630329953,
+        "leg_R1_tibia_joint": 37.7092660521614,
+        "leg_R1_foot_joint": 0.7024365436144012,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 81.5564630329953,
+        "leg_R2_tibia_joint": 37.70926605216139,
+        "leg_R2_foot_joint": 0.7024365436143974,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 68.89638334191991,
+        "leg_R3_tibia_joint": 32.42664287171267,
+        "leg_R3_foot_joint": 0.61135683360668
+      }
+    },
+    "tripod_A": {
+      "support_margin_mm": 364.1199981027928,
+      "force_residual_N_Nm": [
+        0.0,
+        -3.197442310920451e-14,
+        -1.633693180735918e-14
+      ],
+      "max_utilization": 0.6949517987882021,
+      "normal_forces_N": {
+        "leg_L1_foot": 240.8540250640386,
+        "leg_L2_foot": 0.0,
+        "leg_L3_foot": 204.4221406274013,
+        "leg_R1_foot": 0.0,
+        "leg_R2_foot": 387.49473430856017,
+        "leg_R3_foot": 0.0
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 148.26735463881027,
+        "leg_L1_tibia_joint": 65.54546542724965,
+        "leg_L1_foot_joint": 1.1823710155986742,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": -19.126192780696503,
+        "leg_L2_tibia_joint": -4.302201841321501,
+        "leg_L2_foot_joint": -0.02189910972149949,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 122.94719495534744,
+        "leg_L3_tibia_joint": 54.98021894062488,
+        "leg_L3_foot_joint": 1.0002115934155138,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": -19.1261927806965,
+        "leg_R1_tibia_joint": -4.3022018413215,
+        "leg_R1_foot_joint": -0.021899109721500127,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 250.18264756375277,
+        "leg_R2_tibia_joint": 108.07127110816087,
+        "leg_R2_foot_joint": 1.91557456182126,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": -19.126192780696506,
+        "leg_R3_tibia_joint": -4.3022018413215015,
+        "leg_R3_foot_joint": -0.02189910972149993
+      }
+    },
+    "tripod_B": {
+      "support_margin_mm": 364.11999810279275,
+      "force_residual_N_Nm": [
+        1.1368683772161603e-13,
+        -1.0658141036401503e-14,
+        -2.1528889782018724e-13
+      ],
+      "max_utilization": 0.6949517987882021,
+      "normal_forces_N": {
+        "leg_L1_foot": 0.0,
+        "leg_L2_foot": 387.49473430856017,
+        "leg_L3_foot": 0.0,
+        "leg_R1_foot": 240.85402506403867,
+        "leg_R2_foot": 0.0,
+        "leg_R3_foot": 204.42214062740135
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": -19.1261927806965,
+        "leg_L1_tibia_joint": -4.3022018413215,
+        "leg_L1_foot_joint": -0.021899109721500127,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 250.18264756375277,
+        "leg_L2_tibia_joint": 108.07127110816087,
+        "leg_L2_foot_joint": 1.91557456182126,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": -19.126192780696506,
+        "leg_L3_tibia_joint": -4.3022018413215015,
+        "leg_L3_foot_joint": -0.02189910972149993,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 148.2673546388103,
+        "leg_R1_tibia_joint": 65.54546542724967,
+        "leg_R1_foot_joint": 1.1823710155986746,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": -19.126192780696503,
+        "leg_R2_tibia_joint": -4.302201841321501,
+        "leg_R2_foot_joint": -0.02189910972149949,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 122.94719495534747,
+        "leg_R3_tibia_joint": 54.980218940624894,
+        "leg_R3_foot_joint": 1.000211593415514
+      }
+    },
+    "arms": {
+      "left_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "left_shoulder_roll_joint": {
+        "gravity_Nm": -2.759758928084302,
+        "limit_Nm": 60.0,
+        "utilization": 0.045995982134738364
+      },
+      "left_upper_arm_joint": {
+        "gravity_Nm": 14.603263354458194,
+        "limit_Nm": 60.0,
+        "utilization": 0.24338772257430324
+      },
+      "left_forearm_joint": {
+        "gravity_Nm": 8.370660514116409,
+        "limit_Nm": 40.0,
+        "utilization": 0.20926651285291023
+      },
+      "left_forearm_roll_joint": {
+        "gravity_Nm": -0.4235843782368277,
+        "limit_Nm": 40.0,
+        "utilization": 0.010589609455920693
+      },
+      "left_wrist_pitch_joint": {
+        "gravity_Nm": 0.9239743096331963,
+        "limit_Nm": 12.0,
+        "utilization": 0.07699785913609969
+      },
+      "left_hand_joint": {
+        "gravity_Nm": -0.4486420075056481,
+        "limit_Nm": 12.0,
+        "utilization": 0.03738683395880401
+      },
+      "left_index_1_joint": {
+        "gravity_Nm": 0.026612828536406386,
+        "limit_Nm": 2.0,
+        "utilization": 0.013306414268203193
+      },
+      "left_index_2_joint": {
+        "gravity_Nm": 0.008312940830736755,
+        "limit_Nm": 2.0,
+        "utilization": 0.0041564704153683775
+      },
+      "left_index_3_joint": {
+        "gravity_Nm": 0.0014716103001482699,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007358051500741349
+      },
+      "left_middle_1_joint": {
+        "gravity_Nm": 0.030386689612446706,
+        "limit_Nm": 2.0,
+        "utilization": 0.015193344806223353
+      },
+      "left_middle_2_joint": {
+        "gravity_Nm": 0.009610752487715361,
+        "limit_Nm": 2.0,
+        "utilization": 0.004805376243857681
+      },
+      "left_middle_3_joint": {
+        "gravity_Nm": 0.0017407875565997604,
+        "limit_Nm": 2.0,
+        "utilization": 0.0008703937782998802
+      },
+      "left_ring_1_joint": {
+        "gravity_Nm": 0.02829065018832988,
+        "limit_Nm": 2.0,
+        "utilization": 0.01414532509416494
+      },
+      "left_ring_2_joint": {
+        "gravity_Nm": 0.00889015484076527,
+        "limit_Nm": 2.0,
+        "utilization": 0.004445077420382635
+      },
+      "left_ring_3_joint": {
+        "gravity_Nm": 0.0015914018219130575,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007957009109565287
+      },
+      "left_little_1_joint": {
+        "gravity_Nm": 0.02199249916184881,
+        "limit_Nm": 2.0,
+        "utilization": 0.010996249580924405
+      },
+      "left_little_2_joint": {
+        "gravity_Nm": 0.006720910222084876,
+        "limit_Nm": 2.0,
+        "utilization": 0.003360455111042438
+      },
+      "left_little_3_joint": {
+        "gravity_Nm": 0.0011404719983000486,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005702359991500243
+      },
+      "left_thumb_1_joint": {
+        "gravity_Nm": -0.013663850177511466,
+        "limit_Nm": 2.0,
+        "utilization": 0.006831925088755733
+      },
+      "left_thumb_2_joint": {
+        "gravity_Nm": 0.004177457849801701,
+        "limit_Nm": 2.0,
+        "utilization": 0.0020887289249008506
+      },
+      "right_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "right_shoulder_roll_joint": {
+        "gravity_Nm": 2.759758928084302,
+        "limit_Nm": 60.0,
+        "utilization": 0.045995982134738364
+      },
+      "right_upper_arm_joint": {
+        "gravity_Nm": 14.603263354458194,
+        "limit_Nm": 60.0,
+        "utilization": 0.24338772257430324
+      },
+      "right_forearm_joint": {
+        "gravity_Nm": 8.370660514116409,
+        "limit_Nm": 40.0,
+        "utilization": 0.20926651285291023
+      },
+      "right_forearm_roll_joint": {
+        "gravity_Nm": 0.4235843782368277,
+        "limit_Nm": 40.0,
+        "utilization": 0.010589609455920693
+      },
+      "right_wrist_pitch_joint": {
+        "gravity_Nm": 0.9239743096331963,
+        "limit_Nm": 12.0,
+        "utilization": 0.07699785913609969
+      },
+      "right_hand_joint": {
+        "gravity_Nm": 0.4486420075056481,
+        "limit_Nm": 12.0,
+        "utilization": 0.03738683395880401
+      },
+      "right_index_1_joint": {
+        "gravity_Nm": 0.026612828536406386,
+        "limit_Nm": 2.0,
+        "utilization": 0.013306414268203193
+      },
+      "right_index_2_joint": {
+        "gravity_Nm": 0.008312940830736755,
+        "limit_Nm": 2.0,
+        "utilization": 0.0041564704153683775
+      },
+      "right_index_3_joint": {
+        "gravity_Nm": 0.0014716103001482699,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007358051500741349
+      },
+      "right_middle_1_joint": {
+        "gravity_Nm": 0.030386689612446706,
+        "limit_Nm": 2.0,
+        "utilization": 0.015193344806223353
+      },
+      "right_middle_2_joint": {
+        "gravity_Nm": 0.009610752487715361,
+        "limit_Nm": 2.0,
+        "utilization": 0.004805376243857681
+      },
+      "right_middle_3_joint": {
+        "gravity_Nm": 0.0017407875565997604,
+        "limit_Nm": 2.0,
+        "utilization": 0.0008703937782998802
+      },
+      "right_ring_1_joint": {
+        "gravity_Nm": 0.02829065018832988,
+        "limit_Nm": 2.0,
+        "utilization": 0.01414532509416494
+      },
+      "right_ring_2_joint": {
+        "gravity_Nm": 0.00889015484076527,
+        "limit_Nm": 2.0,
+        "utilization": 0.004445077420382635
+      },
+      "right_ring_3_joint": {
+        "gravity_Nm": 0.0015914018219130575,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007957009109565287
+      },
+      "right_little_1_joint": {
+        "gravity_Nm": 0.02199249916184881,
+        "limit_Nm": 2.0,
+        "utilization": 0.010996249580924405
+      },
+      "right_little_2_joint": {
+        "gravity_Nm": 0.006720910222084876,
+        "limit_Nm": 2.0,
+        "utilization": 0.003360455111042438
+      },
+      "right_little_3_joint": {
+        "gravity_Nm": 0.0011404719983000486,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005702359991500243
+      },
+      "right_thumb_1_joint": {
+        "gravity_Nm": -0.013663850177511466,
+        "limit_Nm": 2.0,
+        "utilization": 0.006831925088755733
+      },
+      "right_thumb_2_joint": {
+        "gravity_Nm": 0.004177457849801701,
+        "limit_Nm": 2.0,
+        "utilization": 0.0020887289249008506
+      }
+    }
+  },
+  "raised90": {
+    "posture": "raised90",
+    "mass_kg": 84.89,
+    "feet_m": {
+      "leg_L1_foot": [
+        0.7829999996907565,
+        1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_L2_foot": [
+        -2.884593014451653e-09,
+        1.2369999999999999,
+        0.0
+      ],
+      "leg_L3_foot": [
+        -0.7829999985151358,
+        1.0764802238893687,
+        0.0
+      ],
+      "leg_R1_foot": [
+        0.7829999996907565,
+        -1.0764802230738044,
+        1.2663481374630692e-16
+      ],
+      "leg_R2_foot": [
+        -2.884593014451653e-09,
+        -1.2369999999999999,
+        0.0
+      ],
+      "leg_R3_foot": [
+        -0.7829999985151358,
+        -1.0764802238893687,
+        0.0
+      ]
+    },
+    "com_m": [
+      -1.3785707304306534e-10,
+      0.034254516746421375,
+      0.8991885923208649
+    ],
+    "gravity_m_s2": 9.81,
+    "six_feet": {
+      "support_margin_mm": 782.9999983772788,
+      "force_residual_N_Nm": [
+        0.0,
+        1.6845413967989972e-14,
+        1.0302869668521453e-13
+      ],
+      "max_utilization": 0.22224344891055361,
+      "normal_forces_N": {
+        "leg_L1_foot": 142.63861063092926,
+        "leg_L2_foot": 142.63861063092924,
+        "leg_L3_foot": 142.63861063092918,
+        "leg_R1_foot": 142.63861063092926,
+        "leg_R2_foot": 119.57784723642223,
+        "leg_R3_foot": 142.63861023986087
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 80.0076416077993,
+        "leg_L1_tibia_joint": 37.06299524164796,
+        "leg_L1_foot_joint": 0.6912939434331352,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 80.0076416077993,
+        "leg_L2_tibia_joint": 37.062995241647954,
+        "leg_L2_foot_joint": 0.6912939434331316,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 80.00764160779929,
+        "leg_L3_tibia_joint": 37.06299524164797,
+        "leg_L3_foot_joint": 0.6912939434331511,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 80.0076416077993,
+        "leg_R1_tibia_joint": 37.06299524164796,
+        "leg_R1_foot_joint": 0.6912939434331352,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 63.98041104861693,
+        "leg_R2_tibia_joint": 30.37537385724092,
+        "leg_R2_foot_joint": 0.575990126460599,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 80.00764133600683,
+        "leg_R3_tibia_joint": 37.06299512823816,
+        "leg_R3_foot_joint": 0.6912939414778095
+      }
+    },
+    "tripod_A": {
+      "support_margin_mm": 407.548090021201,
+      "force_residual_N_Nm": [
+        1.1368683772161603e-13,
+        -3.29398845767841e-15,
+        4.618527782440651e-14
+      ],
+      "max_utilization": 0.671147253052381,
+      "normal_forces_N": {
+        "leg_L1_foot": 228.8032893815545,
+        "leg_L2_foot": 0.0,
+        "leg_L3_foot": 228.80328848959135,
+        "leg_R1_foot": 0.0,
+        "leg_R2_foot": 375.1643221288543,
+        "leg_R3_foot": 0.0
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": 139.8920933394838,
+        "leg_L1_tibia_joint": 62.050752079329264,
+        "leg_L1_foot_joint": 1.1221173371862545,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": -19.126192780696503,
+        "leg_L2_tibia_joint": -4.302201841321501,
+        "leg_L2_foot_joint": -0.02189910972149949,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": 139.89209271956952,
+        "leg_L3_tibia_joint": 62.05075182066,
+        "leg_L3_foot_joint": 1.1221173327264649,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": -19.1261927806965,
+        "leg_R1_tibia_joint": -4.3022018413215,
+        "leg_R1_foot_joint": -0.021899109721500127,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": 241.61301109885716,
+        "leg_R2_tibia_joint": 104.49545157604616,
+        "leg_R2_foot_joint": 1.8539225009227318,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": -19.126192780696506,
+        "leg_R3_tibia_joint": -4.3022018413215015,
+        "leg_R3_foot_joint": -0.02189910972149993
+      }
+    },
+    "tripod_B": {
+      "support_margin_mm": 385.58496182016273,
+      "force_residual_N_Nm": [
+        0.0,
+        2.6345592527879686e-15,
+        -3.907985046680551e-14
+      ],
+      "max_utilization": 0.7187563445488178,
+      "normal_forces_N": {
+        "leg_L1_foot": 0.0,
+        "leg_L2_foot": 399.8251465011093,
+        "leg_L3_foot": 0.0,
+        "leg_R1_foot": 216.47287725010915,
+        "leg_R2_foot": 0.0,
+        "leg_R3_foot": 216.4728762487816
+      },
+      "joint_torques_Nm": {
+        "leg_L1_coxa_joint": 0.0,
+        "leg_L1_femur_joint": -19.1261927806965,
+        "leg_L1_tibia_joint": -4.3022018413215,
+        "leg_L1_foot_joint": -0.021899109721500127,
+        "leg_L2_coxa_joint": 0.0,
+        "leg_L2_femur_joint": 258.7522840375744,
+        "leg_L2_tibia_joint": 111.64709064400012,
+        "leg_L2_foot_joint": 1.9772266227840045,
+        "leg_L3_coxa_joint": 0.0,
+        "leg_L3_femur_joint": -19.126192780696506,
+        "leg_L3_tibia_joint": -4.3022018413215015,
+        "leg_L3_foot_joint": -0.02189910972149993,
+        "leg_R1_coxa_joint": 0.0,
+        "leg_R1_femur_joint": 131.3224569081293,
+        "leg_R1_tibia_joint": 58.47493256121012,
+        "leg_R1_foot_joint": 1.0604652765290288,
+        "leg_R2_coxa_joint": 0.0,
+        "leg_R2_femur_joint": -19.126192780696503,
+        "leg_R2_tibia_joint": -4.302201841321501,
+        "leg_R2_foot_joint": -0.02189910972149949,
+        "leg_R3_coxa_joint": 0.0,
+        "leg_R3_femur_joint": 131.32245621220676,
+        "leg_R3_tibia_joint": 58.474932270825164,
+        "leg_R3_foot_joint": 1.0604652715224157
+      }
+    },
+    "arms": {
+      "left_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "left_shoulder_roll_joint": {
+        "gravity_Nm": -2.7597589280843033,
+        "limit_Nm": 60.0,
+        "utilization": 0.04599598213473839
+      },
+      "left_upper_arm_joint": {
+        "gravity_Nm": 14.603263354458194,
+        "limit_Nm": 60.0,
+        "utilization": 0.24338772257430324
+      },
+      "left_forearm_joint": {
+        "gravity_Nm": 8.370660514116405,
+        "limit_Nm": 40.0,
+        "utilization": 0.20926651285291015
+      },
+      "left_forearm_roll_joint": {
+        "gravity_Nm": -0.4235843782368278,
+        "limit_Nm": 40.0,
+        "utilization": 0.010589609455920695
+      },
+      "left_wrist_pitch_joint": {
+        "gravity_Nm": 0.9239743096331963,
+        "limit_Nm": 12.0,
+        "utilization": 0.07699785913609969
+      },
+      "left_hand_joint": {
+        "gravity_Nm": -0.448642007505648,
+        "limit_Nm": 12.0,
+        "utilization": 0.037386833958803996
+      },
+      "left_index_1_joint": {
+        "gravity_Nm": 0.026612828536406386,
+        "limit_Nm": 2.0,
+        "utilization": 0.013306414268203193
+      },
+      "left_index_2_joint": {
+        "gravity_Nm": 0.008312940830736755,
+        "limit_Nm": 2.0,
+        "utilization": 0.0041564704153683775
+      },
+      "left_index_3_joint": {
+        "gravity_Nm": 0.0014716103001482699,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007358051500741349
+      },
+      "left_middle_1_joint": {
+        "gravity_Nm": 0.03038668961244671,
+        "limit_Nm": 2.0,
+        "utilization": 0.015193344806223355
+      },
+      "left_middle_2_joint": {
+        "gravity_Nm": 0.009610752487715365,
+        "limit_Nm": 2.0,
+        "utilization": 0.004805376243857682
+      },
+      "left_middle_3_joint": {
+        "gravity_Nm": 0.0017407875565997632,
+        "limit_Nm": 2.0,
+        "utilization": 0.0008703937782998816
+      },
+      "left_ring_1_joint": {
+        "gravity_Nm": 0.02829065018832988,
+        "limit_Nm": 2.0,
+        "utilization": 0.01414532509416494
+      },
+      "left_ring_2_joint": {
+        "gravity_Nm": 0.00889015484076527,
+        "limit_Nm": 2.0,
+        "utilization": 0.004445077420382635
+      },
+      "left_ring_3_joint": {
+        "gravity_Nm": 0.0015914018219130575,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007957009109565287
+      },
+      "left_little_1_joint": {
+        "gravity_Nm": 0.021992499161848814,
+        "limit_Nm": 2.0,
+        "utilization": 0.010996249580924407
+      },
+      "left_little_2_joint": {
+        "gravity_Nm": 0.006720910222084876,
+        "limit_Nm": 2.0,
+        "utilization": 0.003360455111042438
+      },
+      "left_little_3_joint": {
+        "gravity_Nm": 0.0011404719983000486,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005702359991500243
+      },
+      "left_thumb_1_joint": {
+        "gravity_Nm": -0.013663850177511472,
+        "limit_Nm": 2.0,
+        "utilization": 0.006831925088755736
+      },
+      "left_thumb_2_joint": {
+        "gravity_Nm": 0.004177457849801702,
+        "limit_Nm": 2.0,
+        "utilization": 0.002088728924900851
+      },
+      "right_shoulder_yaw_joint": {
+        "gravity_Nm": 0.0,
+        "limit_Nm": 60.0,
+        "utilization": 0.0
+      },
+      "right_shoulder_roll_joint": {
+        "gravity_Nm": 2.7597589280843007,
+        "limit_Nm": 60.0,
+        "utilization": 0.04599598213473834
+      },
+      "right_upper_arm_joint": {
+        "gravity_Nm": 14.603263354458193,
+        "limit_Nm": 60.0,
+        "utilization": 0.24338772257430322
+      },
+      "right_forearm_joint": {
+        "gravity_Nm": 8.370660514116409,
+        "limit_Nm": 40.0,
+        "utilization": 0.20926651285291023
+      },
+      "right_forearm_roll_joint": {
+        "gravity_Nm": 0.4235843782368277,
+        "limit_Nm": 40.0,
+        "utilization": 0.010589609455920693
+      },
+      "right_wrist_pitch_joint": {
+        "gravity_Nm": 0.9239743096331964,
+        "limit_Nm": 12.0,
+        "utilization": 0.0769978591360997
+      },
+      "right_hand_joint": {
+        "gravity_Nm": 0.4486420075056482,
+        "limit_Nm": 12.0,
+        "utilization": 0.03738683395880402
+      },
+      "right_index_1_joint": {
+        "gravity_Nm": 0.026612828536406386,
+        "limit_Nm": 2.0,
+        "utilization": 0.013306414268203193
+      },
+      "right_index_2_joint": {
+        "gravity_Nm": 0.008312940830736755,
+        "limit_Nm": 2.0,
+        "utilization": 0.0041564704153683775
+      },
+      "right_index_3_joint": {
+        "gravity_Nm": 0.0014716103001482699,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007358051500741349
+      },
+      "right_middle_1_joint": {
+        "gravity_Nm": 0.030386689612446706,
+        "limit_Nm": 2.0,
+        "utilization": 0.015193344806223353
+      },
+      "right_middle_2_joint": {
+        "gravity_Nm": 0.009610752487715361,
+        "limit_Nm": 2.0,
+        "utilization": 0.004805376243857681
+      },
+      "right_middle_3_joint": {
+        "gravity_Nm": 0.0017407875565997604,
+        "limit_Nm": 2.0,
+        "utilization": 0.0008703937782998802
+      },
+      "right_ring_1_joint": {
+        "gravity_Nm": 0.02829065018832988,
+        "limit_Nm": 2.0,
+        "utilization": 0.01414532509416494
+      },
+      "right_ring_2_joint": {
+        "gravity_Nm": 0.00889015484076527,
+        "limit_Nm": 2.0,
+        "utilization": 0.004445077420382635
+      },
+      "right_ring_3_joint": {
+        "gravity_Nm": 0.0015914018219130575,
+        "limit_Nm": 2.0,
+        "utilization": 0.0007957009109565287
+      },
+      "right_little_1_joint": {
+        "gravity_Nm": 0.02199249916184881,
+        "limit_Nm": 2.0,
+        "utilization": 0.010996249580924405
+      },
+      "right_little_2_joint": {
+        "gravity_Nm": 0.006720910222084876,
+        "limit_Nm": 2.0,
+        "utilization": 0.003360455111042438
+      },
+      "right_little_3_joint": {
+        "gravity_Nm": 0.0011404719983000486,
+        "limit_Nm": 2.0,
+        "utilization": 0.0005702359991500243
+      },
+      "right_thumb_1_joint": {
+        "gravity_Nm": -0.013663850177511469,
+        "limit_Nm": 2.0,
+        "utilization": 0.0068319250887557345
+      },
+      "right_thumb_2_joint": {
+        "gravity_Nm": 0.004177457849801701,
+        "limit_Nm": 2.0,
+        "utilization": 0.0020887289249008506
+      }
+    }
+  }
+}

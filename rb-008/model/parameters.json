@@ -1,0 +1,31 @@
+{
+  "units": "mm",
+  "raised_elbow_rad": -0.76,
+  "shoulder_offset": 335,
+  "upper_arm": [
+    184,
+    152,
+    -393
+  ],
+  "forearm": [
+    407,
+    -138,
+    -156
+  ],
+  "hand_scale": 1.4,
+  "eye_spacing": 99,
+  "eye_width": 17,
+  "eye_height": 49,
+  "blade_offset": 59,
+  "colors": {
+    "wine": "81112d",
+    "garnet": "4d0d21",
+    "white": "eee8d9",
+    "black": "1b212b",
+    "slate": "444b56",
+    "glass": "080e19",
+    "brass": "cfa775",
+    "alloy": "8b9098",
+    "light": "fff9eb"
+  }
+}

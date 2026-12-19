@@ -1,0 +1,8 @@
+*.stl binary
+*.glb binary
+*.png binary
+model/meshes/* linguist-generated=true
+model/*.urdf linguist-generated=true
+model/viewer.html linguist-generated=true
+model/checks/* linguist-generated=true
+docs/*.html linguist-generated=true

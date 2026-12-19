@@ -1,0 +1,2 @@
+MuJoCo C 3.3.0, no integration
+Error: mass and inertia of moving bodies must be larger than mjMINVAL
