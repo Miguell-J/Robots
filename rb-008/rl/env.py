@@ -78,11 +78,14 @@ class RobbieEnv(gym.Env):
         c.set_action(action)
         action = np.clip(np.asarray(action, dtype=float), -1.0, 1.0)
         effort = 0.0
+        peak_speed = peak_effort = 0.0
         for _ in range(SUBSTEPS):
             tau = c.torque(d.qpos[self.q], d.qvel[self.v])
             d.qfrc_applied[self.v] = tau
             effort += np.mean((tau / c.effort) ** 2) / SUBSTEPS
             mj.mj_step(m, d)
+            peak_speed = max(peak_speed, float(np.max(abs(d.qvel[self.v]) / c.speed)))
+            peak_effort = max(peak_effort, float(np.max(abs(tau) / c.effort)))
         mj.mj_forward(m, d)
         self.steps += 1
         change = np.mean((action - self.previous) ** 2)
@@ -97,6 +100,8 @@ class RobbieEnv(gym.Env):
         posture = upright * np.exp(-40 * (height - 0.73) ** 2)
         reward = tracking + 0.5 * posture - 0.05 * effort - 0.02 * change - 5 * fallen
         info = {
+            "peak_speed": peak_speed,
+            "peak_effort": peak_effort,
             "target_vx": float(self.command[0]),
             "vx": float(d.qvel[0]),
             "feet": int(self.contacts.sum()),

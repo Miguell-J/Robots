@@ -20,7 +20,7 @@ SUBSTEPS = 8
 # Initial tuning for simulation. Motor and transmission data are still needed.
 ARMATURE = np.tile([0.035, 0.060, 0.050, 0.015], 6)
 KP = np.tile([700.0, 2200.0, 1600.0, 320.0], 6)
-KD = np.tile([45.0, 120.0, 75.0, 18.0], 6)
+KD = np.tile([45.0, 120.0, 75.0, 8.0], 6)
 
 
 class LegController:

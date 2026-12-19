@@ -1,9 +1,9 @@
 name: RB-008
 on:
   push:
-    paths: ['rb-008/**', '.github/workflows/rb-008.yml']
+    paths: ['rb-008/**', '!rb-008/media/*.mp4', '!rb-008/media/*.webp', '.github/workflows/rb-008.yml']
   pull_request:
-    paths: ['rb-008/**', '.github/workflows/rb-008.yml']
+    paths: ['rb-008/**', '!rb-008/media/*.mp4', '!rb-008/media/*.webp', '.github/workflows/rb-008.yml']
   workflow_dispatch:
 
 permissions:

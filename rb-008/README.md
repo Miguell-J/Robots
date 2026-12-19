@@ -16,13 +16,13 @@ Cada vídeo mostra seis segundos de simulação em piso plano. A linha dourada m
 
 | Vídeos MP4 | Candidatos avaliados | Avanço em X | Velocidade média | Pontuação |
 | --- | ---: | ---: | ---: | ---: |
-| [Início](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-00.mp4) | 0 | −0,023 m | −0,004 m/s | 0,053 |
-| [Geração 1](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-01.mp4) | 16 | 0,808 m | 0,135 m/s | 0,503 |
-| [Geração 8](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-08.mp4) | 128 | 1,298 m | 0,216 m/s | 0,854 |
+| [Início](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-00.mp4) | 0 | -0,025 m | -0,004 m/s | 0,051 |
+| [Geração 1](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-01.mp4) | 16 | 0,847 m | 0,141 m/s | 0,553 |
+| [Geração 8](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-08.mp4) | 128 | 1,296 m | 0,216 m/s | 0,847 |
 
 O método de entropia cruzada (CEM) ajustou frequência, meia passada, elevação, fase e compressão de apoio de uma marcha de tripés alternados. A alternância foi programada. A cada geração, os quatro melhores candidatos entre 16 orientaram a próxima distribuição. A pontuação considera a meta de 0,25 m/s e penaliza oscilação, desvio lateral, inclinação, esforço e queda. O [histórico](media/gait.json) registra o melhor resultado acumulado de cada geração.
 
-A média final ficou abaixo da meta. Estes ensaios usam o mesmo cenário da otimização. Faltam ensaios com perturbações, pisos e cargas diferentes. Os [experimentos com PPO](rl/) usam outra política, que recebe observações e comanda as juntas diretamente.
+O controle dos tornozelos usa ganho derivativo de 8 N·m·s/rad. A busca penaliza ultrapassagens de velocidade. A cada 2,5 ms, o simulador registra o pico de velocidade e de torque em relação ao limite de cada junta. O teste de reprodução exige que os três vídeos permaneçam dentro desses limites nominais. A média final ficou abaixo da meta. Estes ensaios usam o mesmo cenário da otimização. Faltam ensaios com perturbações, pisos e cargas diferentes. Os [experimentos com PPO](rl/) usam outra política, que recebe observações e comanda as juntas diretamente.
 
 ## Estrutura
 

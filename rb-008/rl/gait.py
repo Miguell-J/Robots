@@ -53,8 +53,11 @@ def rollout(params, record=False):
     frames = []
     scores = []
     speed = []
+    peak_speed = peak_effort = 0.0
     for i in range(STEPS):
         _, _, fallen, _, info = env.step(policy.action(i * DT, params))
+        peak_speed = max(peak_speed, info["peak_speed"])
+        peak_effort = max(peak_effort, info["peak_effort"])
         d = env.data
         if record:
             frames.append((d.qpos.copy(), env.contacts.copy()))
@@ -72,7 +75,9 @@ def rollout(params, record=False):
         if fallen:
             break
     stats = dict(
-        score=float(sum(scores) / STEPS - 2 * fallen),
+        score=float(sum(scores) / STEPS - 2 * fallen - 2 * (peak_speed > 1)),
+        peak_speed_fraction=peak_speed,
+        peak_effort_fraction=peak_effort,
         x_m=float(d.qpos[0]),
         y_m=float(d.qpos[1]),
         elapsed_s=float(d.time),
