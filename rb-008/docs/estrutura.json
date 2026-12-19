@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Robbie · Distribuição dos eixos",
+    "locale": "pt-BR",
+    "output": "estrutura.html",
+    "quality_profile": "showcase"
+  },
+  "nodes": [
+    {
+      "id": "robbie",
+      "label": "Robbie · RB-008",
+      "sublabel": "69 eixos · 84,89 kg"
+    },
+    {
+      "id": "base",
+      "label": "Locomoção",
+      "sublabel": "24 eixos",
+      "parent": "robbie"
+    },
+    {
+      "id": "legs",
+      "label": "Seis pernas",
+      "sublabel": "L1–L3 e R1–R3",
+      "parent": "base"
+    },
+    {
+      "id": "links",
+      "label": "Quatro juntas por perna",
+      "sublabel": "Coxa, fêmur, tíbia e pé",
+      "parent": "legs"
+    },
+    {
+      "id": "trunk",
+      "label": "Tronco e cabeça",
+      "sublabel": "3 eixos",
+      "parent": "robbie"
+    },
+    {
+      "id": "waist",
+      "label": "Cintura",
+      "sublabel": "1 eixo de giro",
+      "parent": "trunk"
+    },
+    {
+      "id": "head",
+      "label": "Pescoço e cabeça",
+      "sublabel": "2 eixos",
+      "parent": "trunk"
+    },
+    {
+      "id": "upper",
+      "label": "Manipulação",
+      "sublabel": "42 eixos",
+      "parent": "robbie"
+    },
+    {
+      "id": "arms",
+      "label": "Dois braços",
+      "sublabel": "7 eixos por lado",
+      "parent": "upper"
+    },
+    {
+      "id": "hands",
+      "label": "Duas mãos",
+      "sublabel": "14 eixos por mão",
+      "parent": "upper"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Locomoção",
+      "items": [
+        "O modelo com base livre mantém 45 eixos fixos.",
+        "A política comanda as 24 juntas das pernas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Interferência na cintura",
+      "items": [
+        "A 90° com os braços baixos, as mãos cruzam os fêmures.",
+        "Elevar os braços antes de girar no visualizador."
+      ]
+    }
+  ],
+  "layout": {
+    "direction": "down"
+  }
+}

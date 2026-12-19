@@ -1,0 +1,44 @@
+# RB-008 · Robbie
+
+[Catálogo RB](../) · [Modelo e verificações](model/) · [Diagramas](docs/) · [Treinamento](rl/) · [Abrir no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/robbie.ipynb)
+
+Robbie é um hexápode com dois braços e mãos articuladas. Os 69 eixos se distribuem entre pernas, tronco, cabeça, braços e mãos. A carcaça digital está concluída. O modelo físico ainda usa massas, inércias e limites de atuação estimados.
+
+![Robbie em estúdio](model/renders/estudio.png)
+
+Para explorar o conjunto, baixe [viewer.html](model/viewer.html) e abra o arquivo localmente em um navegador com WebGL 2. O visualizador inclui a geometria. Também há um [GLB em metros](model/rb-008.glb) para importar em ferramentas 3D.
+
+## Aprendizado de marcha
+
+![Oitava geração da marcha do Robbie no MuJoCo](media/marcha.webp)
+
+Cada vídeo mostra seis segundos de simulação em piso plano. A linha dourada marca a origem e a grade tem espaçamento de 0,5 m. Os pontos indicam contato dos pés esquerdos e direitos, da frente para trás. A câmera acompanha a pelve.
+
+| Vídeos MP4 | Candidatos avaliados | Avanço em X | Velocidade média | Pontuação |
+| --- | ---: | ---: | ---: | ---: |
+| [Início](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-00.mp4) | 0 | −0,023 m | −0,004 m/s | 0,053 |
+| [Geração 1](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-01.mp4) | 16 | 0,808 m | 0,135 m/s | 0,503 |
+| [Geração 8](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/robbie-08.mp4) | 128 | 1,298 m | 0,216 m/s | 0,854 |
+
+O método de entropia cruzada (CEM) ajustou frequência, meia passada, elevação, fase e compressão de apoio de uma marcha de tripés alternados. A alternância foi programada. A cada geração, os quatro melhores candidatos entre 16 orientaram a próxima distribuição. A pontuação considera a meta de 0,25 m/s e penaliza oscilação, desvio lateral, inclinação, esforço e queda. O [histórico](media/gait.json) registra o melhor resultado acumulado de cada geração.
+
+A média final ficou abaixo da meta. Estes ensaios usam o mesmo cenário da otimização. Faltam ensaios com perturbações, pisos e cargas diferentes. Os [experimentos com PPO](rl/) usam outra política, que recebe observações e comanda as juntas diretamente.
+
+## Estrutura
+
+![Divisão dos 69 eixos do Robbie](docs/estrutura.png)
+
+A [documentação de engenharia](model/) descreve os três arquivos do mesmo robô. Para treino, use a base livre com os 45 eixos superiores fixos. **Com os braços baixos, girar a cintura a 90° causa interferência entre as mãos e os fêmures.** A trava do visualizador não atua no URDF.
+
+## Teste local
+
+Execute a partir desta pasta com Python 3.12 em Linux.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+Os testes conferem a geometria referenciada, inércias, limites, equilíbrio por jacobianos, API Gymnasium, controle de torque, detecção de queda e reprodução das três marchas. Consulte também a [rotina de integração contínua](../.github/workflows/rb-008.yml).

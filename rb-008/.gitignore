@@ -6,3 +6,6 @@ __pycache__/
 runs/
 MUJOCO_LOG.TXT
 model/checks/poses.json
+docs/*.delivery.json
+docs/*.finalize*.json
+docs/*.browser-check.json

@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Robbie · Ciclo de treinamento em simulação",
+    "locale": "pt-BR",
+    "output": "treino.html",
+    "quality_profile": "showcase"
+  },
+  "nodes": [
+    {
+      "id": "policy",
+      "label": "Política PPO",
+      "lane": "agent",
+      "sublabel": "Estado e meta",
+      "type": "backend"
+    },
+    {
+      "id": "control",
+      "label": "Controle PD",
+      "lane": "sim",
+      "sublabel": "Limites do URDF",
+      "type": "backend"
+    },
+    {
+      "id": "physics",
+      "label": "MuJoCo",
+      "lane": "sim",
+      "sublabel": "8 passos de 2,5 ms",
+      "type": "backend"
+    },
+    {
+      "id": "check",
+      "label": "Avaliar postura",
+      "lane": "sim",
+      "sublabel": "Altura e inclinação",
+      "type": "backend"
+    },
+    {
+      "id": "reward",
+      "label": "Coletar transição",
+      "lane": "agent",
+      "sublabel": "Estado e recompensa",
+      "type": "database"
+    },
+    {
+      "id": "stop",
+      "label": "Fim do episódio",
+      "lane": "failure",
+      "sublabel": "Queda ou tempo limite",
+      "type": "security"
+    },
+    {
+      "id": "reset",
+      "label": "Reinício",
+      "lane": "failure",
+      "sublabel": "Pose neutra",
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Objetivos",
+      "items": [
+        "Equilíbrio em pé ou avanço no eixo X.",
+        "O tronco e os braços permanecem fixos."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fim do episódio",
+      "items": [
+        "Uma queda encerra a tarefa.",
+        "O limite de tempo apenas trunca a trajetória."
+      ]
+    }
+  ],
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "agent",
+      "label": "Agente"
+    },
+    {
+      "id": "sim",
+      "label": "Ambiente"
+    },
+    {
+      "id": "failure",
+      "label": "Encerramento",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "policy",
+    "control",
+    "physics",
+    "check",
+    "reward"
+  ],
+  "edges": [
+    {
+      "from": "policy",
+      "to": "control",
+      "label": "24 ações",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "control",
+      "to": "physics",
+      "label": "Torques",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "physics",
+      "to": "check",
+      "label": "Pose e contatos",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "reward",
+      "label": "Em curso",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "reward",
+      "to": "policy",
+      "label": "Próxima ação",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "check",
+      "to": "stop",
+      "label": "Queda ou 10 s",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "stop",
+      "to": "reset",
+      "label": "Registrar fim",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "reset",
+      "to": "policy",
+      "label": "Novo estado",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ]
+}
