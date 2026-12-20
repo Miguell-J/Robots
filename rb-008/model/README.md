@@ -2,7 +2,7 @@
 
 [Explorar em 3D](viewer.html) · [GLB](rb-008.glb) · [Braços elevados](renders/alcance.png) · [Frente](renders/frente.png) · [Perfil](renders/perfil.png) · [Costas](renders/costas.png) · [Planta](renders/planta.png)
 
-![RB-008 Órbita em posição inicial](renders/geral.png)
+![Robbie em posição inicial](renders/geral.png)
 
 O marfim cobre o capacete, os ombros, o peito e as lâminas curvas das pernas. O vinho tem dois tons, com granada junto às articulações. Um filete champanhe percorre o visor e reaparece no contorno do 08, nos punhos e nos joelhos. As três marcas inclinadas do peito se repetem nos antebraços.
 
@@ -10,7 +10,7 @@ O marfim cobre o capacete, os ombros, o peito e as lâminas curvas das pernas. O
 
 ## Acabamento e dimensões
 
-![Detalhes da RB-008 Órbita](renders/detalhe.png)
+![Detalhes do tronco de Robbie](renders/detalhe.png)
 
 A [paleta](parameters.json) define as nove cores. Os [filetes e as marcações](src/finish.py) acompanham as superfícies de cada elo. Os anéis fazem parte do acabamento visual das juntas. Os materiais do [GLB](rb-008.glb) distinguem a pintura acetinada, o metal e o vidro. As marcas são decorativas.
 
@@ -53,7 +53,7 @@ A massa de 84,89 kg é uma hipótese herdada. A estimativa dos centros de massa 
 A [leitura pelo MuJoCo](checks/import.log) recuperou 84,89 kg e centro de massa em (0,03239, 0, 0,88387) m. O desvio frente ao cálculo independente foi inferior a 0,001 mm. O [teste de equilíbrio](../tests/test_rl.py) aplica a compensação estática e controle proporcional e derivativo por 10 s. Exige seis contatos, desvio da altura da pelve abaixo de 1 mm e alinhamento vertical acima de 0,999 em cada amostra de 20 ms.
 
 ### Simulação com os 69 eixos
-O [adaptador de corpo inteiro](../missions/body.py) recupera a base flutuante e agrupa os três eixos coincidentes de cada ombro no braço, na sequência original Z, X, Y. O MuJoCo pode assim fundir os quatro referenciais vazios. O arquivo URDF completo permanece inalterado. O resultado tem 76 posições e 75 velocidades. Os [testes](../tests/test_missions.py) comparam centro de massa, massa, orientação dos ombros e cobertura dos índices de comando. A cintura é regulada para zero e os dedos permanecem abertos durante o alcance.
+O [adaptador de corpo inteiro](../missions/body.py) recupera a base flutuante e agrupa os três eixos coincidentes de cada ombro no braço, na sequência original Z, X, Y. O MuJoCo pode assim fundir os quatro referenciais vazios. O arquivo URDF completo permanece inalterado. O resultado tem 76 posições e 75 velocidades. Os [testes](../tests/test_missions.py) comparam centro de massa, massa, orientação dos ombros e cobertura dos índices de comando. A cintura tem referência zero. Na v1 os dedos permanecem abertos durante o alcance. O [protocolo da v2](../docs/treinamento.md) acrescenta comandos para as 28 juntas dos dedos.
 
 ## Reconstrução
 
