@@ -24,19 +24,27 @@ class Tripod:
     """Linearized foot trajectories at the neutral pose, with zero ankle pitch change."""
 
     def __init__(self, env):
-        jac = np.empty((3, env.model.nv))
+        model, data, feet, velocity_indices, controller = (
+            env.model,
+            env.data,
+            env.feet,
+            env.leg_v,
+            env.legs,
+        )
+        jac = np.empty((3, model.nv))
         maps = []
-        for i, foot in enumerate(env.feet):
-            mj.mj_jacBody(env.model, env.data, jac, None, foot)
-            leg = jac[:, env.v[4 * i : 4 * i + 4]]
+        for i, foot in enumerate(feet):
+            mj.mj_jacBody(model, data, jac, None, foot)
+            leg = jac[:, velocity_indices[4 * i : 4 * i + 4]]
             maps.append(np.linalg.inv(np.vstack((leg, [0, 1, 1, 1])))[:, [0, 2]])
         self.maps = np.array(maps)
-        self.c = env.controller
+        self.c = controller
+        self.phase_offset = np.pi * (np.arange(6) % 2)
 
     def action(self, t, params):
         freq, stride, lift, lead, push = params
         # L1 R2 L3 and R1 L2 R3 alternate between swing and stance.
-        phase = 2 * np.pi * freq * t + np.pi * (np.arange(6) % 2)
+        phase = 2 * np.pi * freq * t + self.phase_offset
         x = -stride * np.cos(phase + lead)
         wave = np.sin(phase)
         z = lift * np.maximum(wave, 0) ** 2 - push * np.minimum(wave, 0) ** 2
