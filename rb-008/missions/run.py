@@ -70,12 +70,12 @@ def main():
     finally:
         if camera:
             camera.close()
-    if args.video:
-        overview = Camera(overview=True)
-        try:
-            overview.save(args.video, body.record[1::2], body.distance)
-        finally:
-            overview.close()
+        if args.video and len(body.record) > 1:
+            overview = Camera(overview=True)
+            try:
+                overview.save(args.video, body.record[1::2], body.distance)
+            finally:
+                overview.close()
 
 
 if __name__ == "__main__":
