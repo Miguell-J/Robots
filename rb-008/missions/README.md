@@ -1,5 +1,7 @@
 # Missões do Robbie no MuJoCo
 
+Para continuar a partir da v1, abra [Braços e mãos no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/maos.ipynb). O [plano da v2](../docs/treinamento.md) descreve a avaliação com 42 canais. Os comandos abaixo usam a interface da v1, com 14 canais.
+
 [Abrir o Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/missions.ipynb) · [Vídeo de referência](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/mission.mp4) · [Dados de exemplo](sample/)
 
 A cena tem dois alvos esféricos laranja e uma estação a uma distância conhecida da pose inicial. O robô pode se aproximar em linha reta, alcançar um ou dois alvos e recolher o braço entre os contatos. A simulação termina com erro se a mão não alcançar o alvo correto, se houver colisão inesperada entre os elos verificados ou se os limites de esforço e velocidade forem excedidos. A saída JSON registra a ordem confirmada e os picos em frações dos limites das juntas.

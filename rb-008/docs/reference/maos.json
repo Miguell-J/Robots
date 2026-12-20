@@ -1,0 +1,1239 @@
+{
+  "controller": "reference",
+  "gain": 0.711216059335975,
+  "trials": [
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0017535688821226358,
+          "other_hand_rad": 1.2987640047867899e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0003400869609322399,
+          "other_hand_rad": 7.8879929787945e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "left"
+        ],
+        [
+          "touch",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 7.359999999999964
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.008032949641346931,
+          "other_hand_rad": 2.199974687755457e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.76000000000058
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "left"
+        ],
+        [
+          "open",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.008404352225434675,
+          "other_hand_rad": 1.214085472156512e-07,
+          "height_m": 0.02200504002210316,
+          "peak_height_m": 0.022057285218554986,
+          "hold_frames": 26,
+          "peak_speed": 0.2417438987862368,
+          "peak_effort": 0.2401500834478816
+        },
+        {
+          "task": "lower",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 1.759250721988792e-06,
+          "other_hand_rad": 3.371534376128693e-06,
+          "height_m": -0.00036718184246016625,
+          "peak_height_m": 0.021930410609159068,
+          "hold_frames": 0,
+          "peak_speed": 0.2417438987862368,
+          "peak_effort": 0.24156765360704988
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "left"
+        ],
+        [
+          "lower",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.5199999999999294
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.01313839666545391,
+          "other_hand_rad": 6.641696472797776e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0116411242634058,
+          "other_hand_rad": 1.615702672097541e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "right"
+        ],
+        [
+          "touch",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 7.399999999999956
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0072379522025585175,
+          "other_hand_rad": 1.9880512525105587e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.76000000000058
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "right"
+        ],
+        [
+          "open",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.008404352225434675,
+          "other_hand_rad": 1.214085472156512e-07,
+          "height_m": 0.02200504002190436,
+          "peak_height_m": 0.02205728521844643,
+          "hold_frames": 26,
+          "peak_speed": 0.2417438987862403,
+          "peak_effort": 0.24015008344783376
+        },
+        {
+          "task": "lower",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 1.759250721988792e-06,
+          "other_hand_rad": 3.371534376128693e-06,
+          "height_m": -0.0003671818424601663,
+          "peak_height_m": 0.02193041060895943,
+          "hold_frames": 0,
+          "peak_speed": 0.2417438987862403,
+          "peak_effort": 0.24156765360699112
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "right"
+        ],
+        [
+          "lower",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.5,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "mass": 0.042,
+        "light": 1.0
+      },
+      "duration": 3.5199999999999294
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.018958864733576775,
+          "other_hand_rad": 2.3275035800907062e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.001761619932949543,
+          "other_hand_rad": 5.838114702783059e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "left"
+        ],
+        [
+          "touch",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 7.400000000000013
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.006508616730570793,
+          "other_hand_rad": 5.880202706975979e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.7600000000005234
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "left"
+        ],
+        [
+          "open",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.011098780192506208,
+          "other_hand_rad": 1.4744588838766504e-07,
+          "height_m": 0.01584644731094521,
+          "peak_height_m": 0.019531240825879044,
+          "hold_frames": 26,
+          "peak_speed": 0.2417438987862368,
+          "peak_effort": 0.2439716364887602
+        },
+        {
+          "task": "lower",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 2.346049541301909e-06,
+          "other_hand_rad": 4.129540684516542e-06,
+          "height_m": -0.0003671818424601662,
+          "peak_height_m": 0.015528233272525767,
+          "hold_frames": 0,
+          "peak_speed": 0.2417438987862368,
+          "peak_effort": 0.2454393443079866
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "left"
+        ],
+        [
+          "lower",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.5199999999999294
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0160553939640522,
+          "other_hand_rad": 1.8112276620740886e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.005709461402148008,
+          "other_hand_rad": 6.23934511168045e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "right"
+        ],
+        [
+          "touch",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 7.400000000000013
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.006830993108451366,
+          "other_hand_rad": 8.685378816153388e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8384785390883546,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.7600000000005234
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "right"
+        ],
+        [
+          "open",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.011098780192506208,
+          "other_hand_rad": 1.4744588838766504e-07,
+          "height_m": 0.01584644730906374,
+          "peak_height_m": 0.019531240825617704,
+          "hold_frames": 26,
+          "peak_speed": 0.2417438987862403,
+          "peak_effort": 0.24397163648915438
+        },
+        {
+          "task": "lower",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 2.346049541301909e-06,
+          "other_hand_rad": 4.129540684516542e-06,
+          "height_m": -0.00036718184246016625,
+          "peak_height_m": 0.015528233270766068,
+          "hold_frames": 0,
+          "peak_speed": 0.2417438987862403,
+          "peak_effort": 0.24543934430832154
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "right"
+        ],
+        [
+          "lower",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.43,
+        "shift": [
+          -0.009,
+          0.008
+        ],
+        "mass": 0.052,
+        "light": 0.88
+      },
+      "duration": 3.5199999999999294
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0037183722015470266,
+          "other_hand_rad": 2.650475039445155e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0007349133957177401,
+          "other_hand_rad": 7.509756869694684e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "left"
+        ],
+        [
+          "touch",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 7.359999999999545
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.0077410535886883736,
+          "other_hand_rad": 1.1136991133753327e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.760000000000261
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611657,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "left"
+        ],
+        [
+          "open",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.012478270091187849,
+          "other_hand_rad": 2.008516162277374e-07,
+          "height_m": 0.012438422281530113,
+          "peak_height_m": 0.017708720553829244,
+          "hold_frames": 25,
+          "peak_speed": 0.24174389878623687,
+          "peak_effort": 0.24542721091727543
+        },
+        {
+          "task": "lower",
+          "side": "left",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 2.400139692326775e-06,
+          "other_hand_rad": 4.2406527427374385e-06,
+          "height_m": -0.0003671818424601662,
+          "peak_height_m": 0.012200894872549616,
+          "hold_frames": 0,
+          "peak_speed": 0.24174389878623687,
+          "peak_effort": 0.2473216319052475
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "left"
+        ],
+        [
+          "lower",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.5199999999999294
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "touch",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.013107119128108025,
+          "other_hand_rad": 1.8028673594017164e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        },
+        {
+          "task": "touch",
+          "side": "left",
+          "success": true,
+          "contacts": [
+            "left_ring_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.012673408724367619,
+          "other_hand_rad": 2.0617203517758753e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "touch",
+          "right"
+        ],
+        [
+          "touch",
+          "left"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 7.399999999999537
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "point",
+          "side": "right",
+          "success": true,
+          "contacts": [
+            "right_index_3"
+          ],
+          "handle_contacts": [],
+          "finger_error_rad": 0.008073161356151104,
+          "other_hand_rad": 1.3006231256440515e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.8404956374479678,
+          "peak_effort": 0.7030595641359045
+        }
+      ],
+      "plan": [
+        [
+          "point",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.760000000000261
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "close",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 6.19888305686267e-07,
+          "other_hand_rad": 2.932388838416955e-07,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        },
+        {
+          "task": "open",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [],
+          "finger_error_rad": 3.5299584055792366e-07,
+          "other_hand_rad": 1.937976776389405e-06,
+          "height_m": null,
+          "peak_height_m": 0.0,
+          "hold_frames": 0,
+          "peak_speed": 0.3327268209611703,
+          "peak_effort": 0.23683519183612234
+        }
+      ],
+      "plan": [
+        [
+          "close",
+          "right"
+        ],
+        [
+          "open",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.5200000000000524
+    },
+    {
+      "success": true,
+      "commands": [
+        {
+          "task": "lift",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 0.012478270091187849,
+          "other_hand_rad": 2.008516162277374e-07,
+          "height_m": 0.012438422282209129,
+          "peak_height_m": 0.0177087205533998,
+          "hold_frames": 25,
+          "peak_speed": 0.24174389878624028,
+          "peak_effort": 0.24542721091697617
+        },
+        {
+          "task": "lower",
+          "side": "right",
+          "success": true,
+          "contacts": [],
+          "handle_contacts": [
+            "middle"
+          ],
+          "finger_error_rad": 2.400139692326775e-06,
+          "other_hand_rad": 4.2406527427374385e-06,
+          "height_m": -0.0003671818424601662,
+          "peak_height_m": 0.012200894873295332,
+          "hold_frames": 0,
+          "peak_speed": 0.24174389878624028,
+          "peak_effort": 0.24732163190508608
+        }
+      ],
+      "plan": [
+        [
+          "lift",
+          "right"
+        ],
+        [
+          "lower",
+          "right"
+        ]
+      ],
+      "scenario": {
+        "distance": 0.79,
+        "shift": [
+          0.009,
+          -0.008
+        ],
+        "mass": 0.058,
+        "light": 1.13
+      },
+      "duration": 3.5199999999999294
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "by_task": {
+    "touch": 6,
+    "point": 6,
+    "close": 6,
+    "lift": 6
+  },
+  "qualified": true
+}

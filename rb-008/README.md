@@ -8,9 +8,15 @@ Robbie é um hexápode com dois braços e mãos articuladas. Os 69 eixos se dist
 
 Para explorar o conjunto, baixe [viewer.html](model/viewer.html) e abra o arquivo localmente em um navegador com WebGL 2. O visualizador inclui a geometria. Também há um [GLB em metros](model/rb-008.glb) para importar em ferramentas 3D.
 
+## Próximo treino · braços e mãos
+
+[**Executar tudo no Colab**](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/maos.ipynb) · [Plano e critérios](docs/treinamento.md) · [Vídeo de referência das mãos](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/maos-referencia.mp4) · [Release v1](https://github.com/Miguell-J/Robots/releases/tag/rb-008-groot-v1)
+
+O treino v2 usa os pesos privados da v1 e acrescenta os 28 eixos dos dedos aos 14 canais de braços e punhos. O notebook calibra a flexão, gera 144 demonstrações e testa o candidato em 24 sequências. O vídeo das mãos mostra o controlador que gera as demonstrações.
+
 ## Missões simuladas
 
-[**Treinar o GR00T no Colab em uma célula**](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/treino.ipynb) · O ajuste para alcance dos braços usa 50 demonstrações, soma 1.000 passos e grava pesos e duas tentativas de contato no Drive.
+[**Reproduzir o treino v1 no Colab**](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/treino.ipynb) · O ajuste para alcance dos braços usa 50 demonstrações, soma 1.000 passos e grava pesos e duas tentativas de contato no Drive.
 
 [Executar no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/missions.ipynb) · [Assistir à missão](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/mission.mp4) · [Guia de adaptação](missions/) · [Demonstrações](missions/sample/)
 
