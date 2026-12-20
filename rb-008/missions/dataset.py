@@ -37,29 +37,57 @@ def collect(directory, cam, index, offset, distance):
         actions.append(command.astype(np.float32))
 
     touch(body, side, observe=record)
+    return write_episode(
+        directory,
+        cam,
+        index,
+        offset,
+        distance,
+        poses,
+        states,
+        actions,
+        index % 2,
+        TASKS[side],
+    )
+
+
+def write_episode(
+    directory,
+    cam,
+    index,
+    offset,
+    distance,
+    poses,
+    states,
+    actions,
+    task_id,
+    instruction,
+):
+    width = len(states[0])
     table_path, video_path = files(directory, index)
     cam.save(video_path, poses, distance)
     n = len(poses)
     rows = {
-        "observation.state": pa.array(states, type=pa.list_(pa.float32(), 14)),
-        "action": pa.array(actions, type=pa.list_(pa.float32(), 14)),
+        "observation.state": pa.array(states, type=pa.list_(pa.float32(), width)),
+        "action": pa.array(actions, type=pa.list_(pa.float32(), width)),
         "timestamp": np.arange(n, dtype=np.float32) / FPS,
         "frame_index": np.arange(n),
         "episode_index": np.full(n, index),
         "index": np.arange(offset, offset + n),
-        "task_index": np.full(n, index % 2),
-        LANGUAGE: np.full(n, index % 2),
+        "task_index": np.full(n, task_id),
+        LANGUAGE: np.full(n, task_id),
         "next.done": np.arange(n) == n - 1,
     }
     table_path.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.table(rows), table_path)
-    return dict(episode_index=index, tasks=[TASKS[side]], length=n, station_m=distance)
+    return dict(episode_index=index, tasks=[instruction], length=n, station_m=distance)
 
 
-def metadata(root, episodes):
+def metadata(root, episodes, joints=ARMS, instructions=None):
     meta = root / "meta"
     meta.mkdir()
-    tasks = [dict(task_index=i, task=TASKS[s]) for i, s in enumerate(SIDES)]
+    instructions = instructions or [TASKS[s] for s in SIDES]
+    tasks = [dict(task_index=i, task=s) for i, s in enumerate(instructions)]
     for name, records in [("episodes", episodes), ("tasks", tasks)]:
         (meta / f"{name}.jsonl").write_text(
             "".join(json.dumps(row) + "\n" for row in records)
@@ -71,7 +99,7 @@ def metadata(root, episodes):
     features["timestamp"] = dict(dtype="float32", shape=[1], names=None)
     features["next.done"] = dict(dtype="bool", shape=[1], names=None)
     for key in ("observation.state", "action"):
-        features[key] = dict(dtype="float32", shape=[14], names=ARMS)
+        features[key] = dict(dtype="float32", shape=[len(joints)], names=joints)
     features[CAM] = dict(
         dtype="video",
         shape=[H, W, 3],
@@ -93,7 +121,7 @@ def metadata(root, episodes):
         robot_type="rb-008",
         total_episodes=n,
         total_frames=sum(e["length"] for e in episodes),
-        total_tasks=2,
+        total_tasks=len(tasks),
         total_videos=n,
         total_chunks=(n + 999) // 1000,
         chunks_size=1000,
@@ -103,7 +131,7 @@ def metadata(root, episodes):
         video_path=VIDEO,
         features=features,
     )
-    arm = {"arms": {"start": 0, "end": 14}}
+    arm = {"arms": {"start": 0, "end": len(joints)}}
     modality = {
         "state": arm,
         "action": arm,
@@ -114,7 +142,8 @@ def metadata(root, episodes):
         (meta / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
 
 
-def validate(root):
+def validate(root, joints=ARMS, instructions=None):
+    instructions = instructions or [TASKS[s] for s in SIDES]
     meta = root / "meta"
     info = json.loads((meta / "info.json").read_text())
     episodes = [
@@ -124,10 +153,10 @@ def validate(root):
         json.loads(line)["task"]
         for line in (meta / "tasks.jsonl").read_text().splitlines()
     ]
-    if not episodes or tasks != [TASKS[side] for side in SIDES] or info["fps"] != FPS:
+    if not episodes or tasks != list(instructions) or info["fps"] != FPS:
         raise ValueError("Missing episodes or inconsistent task labels / frequency")
     for key in ("observation.state", "action"):
-        if info["features"][key]["names"] != list(ARMS):
+        if info["features"][key]["names"] != list(joints):
             raise ValueError("Inconsistent arm joint ordering")
     offset = 0
     for index, episode in enumerate(episodes):
@@ -153,7 +182,7 @@ def validate(root):
         )["streams"][0]
         if (
             episode["episode_index"] != index
-            or episode["tasks"] != [tasks[index % 2]]
+            or episode["tasks"] != [tasks[index % len(tasks)]]
             or n < 16
             or len(df) != n
             or int(probe["nb_read_frames"]) != n
@@ -163,14 +192,14 @@ def validate(root):
             raise ValueError(f"Video/state mismatch in {index}")
         for k in ("observation.state", "action"):
             a = np.array(df[k].to_pylist())
-            if a.shape != (n, 14) or not np.isfinite(a).all():
+            if a.shape != (n, len(joints)) or not np.isfinite(a).all():
                 raise ValueError(f"Invalid {k} in episode {index}")
         if (
             not np.allclose(df["timestamp"].to_numpy(), np.arange(n) / FPS)
             or not np.array_equal(df["frame_index"].to_numpy(), np.arange(n))
             or not np.all(df["episode_index"].to_numpy() == index)
-            or not np.all(df["task_index"].to_numpy() == index % 2)
-            or not np.all(df[LANGUAGE].to_numpy() == index % 2)
+            or not np.all(df["task_index"].to_numpy() == index % len(tasks))
+            or not np.all(df[LANGUAGE].to_numpy() == index % len(tasks))
             or not np.array_equal(df["index"].to_numpy(), np.arange(offset, offset + n))
         ):
             raise ValueError(f"Invalid alignment in {index}")

@@ -13,9 +13,10 @@ W, H = 336, 224
 
 
 class Camera:
-    def __init__(self, overview=False):
-        self.model = m = scene(visuals=True)
+    def __init__(self, overview=False, rail=None):
+        self.model = m = scene(visuals=True, rail=rail)
         self.data = mj.MjData(m)
+        self.focus = None
         self.view = "front"
         self.width, self.height = W, H
         if overview:
@@ -36,7 +37,9 @@ class Camera:
         d.qpos[:] = pose
         mj.mj_forward(m, d)
         if self.view != "front":
-            self.view.lookat[:] = [distance / 2, 0, 0.80]
+            self.view.lookat[:] = (
+                self.focus if self.focus is not None else [distance / 2, 0, 0.80]
+            )
         self.renderer.update_scene(d, camera=self.view)
         return self.renderer.render()
 

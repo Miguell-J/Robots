@@ -21,6 +21,13 @@ ARMS = tuple(
         "hand",
     )
 )
+FINGERS = tuple(
+    f"{side}_{digit}_{i}_joint"
+    for side in SIDES
+    for digit in ("index", "middle", "ring", "little", "thumb")
+    for i in range(1, 3 if digit == "thumb" else 4)
+)
+UPPER = ARMS + FINGERS
 BODY = MODEL / "rb-008.urdf"
 
 
@@ -71,22 +78,66 @@ def robot_spec(visuals=False):
     return spec
 
 
-def scene(visuals=False, distance=0.0):
+def scene(visuals=False, distance=0.0, rail=None, shift=(0.0, 0.0)):
     spec = robot_spec(visuals)
     for side, y in zip(SIDES, (0.34, -0.34)):
         spec.worldbody.add_geom(
             name=side + "_pad",
             type=mj.mjtGeom.mjGEOM_SPHERE,
             size=[0.045, 0, 0],
-            pos=[distance + 0.938, y, 1.14],
+            pos=[distance + 0.938, y + shift[0], 1.14 + shift[1]],
             rgba=[1, 0.35, 0.03, 1],
+        )
+    if rail is not None:
+        side, mass = rail
+        if side not in SIDES or not 0.02 <= mass <= 0.2:
+            raise ValueError("Invalid guided handle")
+        sign = 1 if side == "left" else -1
+        if visuals:
+            # Visualize the vertical guide at the outer end of the slide.
+            spec.worldbody.add_geom(
+                type=mj.mjtGeom.mjGEOM_CYLINDER,
+                size=[0.004, 0.42, 0],
+                pos=[0.817, sign * 0.329, 0.42],
+                contype=0,
+                conaffinity=0,
+                rgba=[0.42, 0.48, 0.54, 1],
+            )
+            spec.worldbody.add_geom(
+                type=mj.mjtGeom.mjGEOM_CYLINDER,
+                size=[0.012, 0.005, 0],
+                pos=[0.817, sign * 0.329, 0.67],
+                contype=0,
+                conaffinity=0,
+                rgba=[0.42, 0.48, 0.54, 1],
+            )
+        handle = spec.worldbody.add_body(
+            name="handle", pos=[0.772, sign * 0.284, 0.685]
+        )
+        handle.add_joint(
+            name="travel",
+            type=mj.mjtJoint.mjJNT_SLIDE,
+            axis=[0, 0, 1],
+            limited=True,
+            range=[0, 0.12],
+            damping=1,
+        )
+        handle.add_geom(
+            name="bar",
+            type=mj.mjtGeom.mjGEOM_CAPSULE,
+            fromto=[-0.045, -sign * 0.045, 0, 0.045, sign * 0.045, 0],
+            size=[0.009, 0, 0],
+            mass=mass,
+            rgba=[0.1, 0.85, 0.7, 1],
         )
     # Optical axis is forward and down, mounted just beyond the visor.
     spec.body("head").add_camera(
         name="front", pos=[0.20, 0, 0.10], xyaxes=[0, -1, 0, 0.61, 0, 0.7924], fovy=85
     )
     m = spec.compile()
-    if (m.nq, m.nv) != (76, 75) or not np.isclose(mj.mj_getTotalmass(m), 84.89):
+    if (m.nq, m.nv) != ((77, 76) if rail else (76, 75)) or not np.isclose(
+        mj.mj_getTotalmass(m), 84.89 + (rail[1] if rail else 0)
+    ):
         raise ValueError("Unexpected whole-body topology or mass")
     m.opt.timestep = DT / SUBSTEPS
     m.opt.integrator = mj.mjtIntegrator.mjINT_IMPLICITFAST
@@ -100,8 +151,9 @@ def scene(visuals=False, distance=0.0):
 
 
 class Body:
-    def __init__(self, distance=0.0):
-        m = self.model = scene(distance=distance)
+    def __init__(self, distance=0.0, rail=None, shift=(0.0, 0.0)):
+        self.rail = rail
+        m = self.model = scene(distance=distance, rail=rail, shift=shift)
         self.distance = distance
         self.record = None
         self.data = mj.MjData(m)
@@ -112,6 +164,8 @@ class Body:
             for j in root.findall("joint")
             if j.get("name") not in JOINTS + ARMS
         )
+        if names[17:] != FINGERS:
+            raise ValueError("Unexpected finger joint order")
         limits = [root.find(f"joint[@name='{n}']/limit") for n in names]
         self.effort, self.speed = (
             np.array([float(lim.get(k)) for lim in limits])
@@ -121,6 +175,11 @@ class Body:
             np.array([float(lim.get(k)) for lim in limits[:14]])
             for k in ("lower", "upper")
         )
+        self.hand_low, self.hand_high = (
+            np.array([float(lim.get(k)) for lim in limits[17:]])
+            for k in ("lower", "upper")
+        )
+        self.bar = m.geom("bar").id if rail else None
         self.q, self.v = (
             np.array([getattr(m.joint(n), attr)[0] for n in names])
             for attr in ("qposadr", "dofadr")
@@ -131,7 +190,7 @@ class Body:
         )
         self.feet = [m.body(f"leg_{leg}_foot").id for leg in LEGS]
         # Simulation gains, reflected inertia and gravity compensation. The waist
-        # stays at zero throughout. Hands are held open during this first task.
+        # stays at zero throughout. The v1 policy leaves the hands open.
         m.dof_armature[self.leg_v] = ARMATURE
         m.dof_armature[self.v] = [0.08] * 14 + [0.1] * 3 + [0.01] * 28
         self.kp = np.array(
@@ -148,13 +207,20 @@ class Body:
         self.legs.target.fill(0)
         self.target.fill(0)
         self.touched = set()
+        self.contacts = set()
+        self.gripping = set()
         self.peak_speed = self.peak_effort = 0.0
         mj.mj_forward(self.model, self.data)
 
     def state(self):
         return self.data.qpos[self.q[:14]].astype(np.float32)
 
-    def step(self, command):
+    def upper_state(self):
+        return np.concatenate([self.state(), self.data.qpos[self.q[17:]]]).astype(
+            np.float32
+        )
+
+    def step(self, command, fingers=None):
         command = np.asarray(command, dtype=float)
         if (
             command.shape != (14,)
@@ -163,6 +229,18 @@ class Body:
             or np.any(command > self.high)
         ):
             raise ValueError("Invalid arm joint targets")
+        if fingers is not None:
+            fingers = np.asarray(fingers, dtype=float)
+            if (
+                fingers.shape != (28,)
+                or not np.isfinite(fingers).all()
+                or np.any(fingers < self.hand_low)
+                or np.any(fingers > self.hand_high)
+            ):
+                raise ValueError("Invalid finger joint targets")
+            limit = DT * self.speed[17:] * 0.45
+            self.target[17:] += np.clip(fingers - self.target[17:], -limit, limit)
+        self.gripping.clear()
         m, d = self.model, self.data
         delta = DT * self.speed[:14] * 0.45
         self.target[:14] += np.clip(command - self.target[:14], -delta, delta)
@@ -194,10 +272,17 @@ class Body:
                 (pairs[:, 0] != self.floor) & (pairs[:, 1] != self.floor)
             ]:
                 a, b = pair
-                if b in self.pads:
+                if b in self.pads or b == self.bar:
                     a, b = b, a
                 side = self.pads.get(a)
                 name = m.body(m.geom_bodyid[b]).name
+                if (
+                    a == self.bar
+                    and name + "_joint" in FINGERS
+                    and name.startswith(self.rail[0] + "_")
+                ):
+                    self.gripping.add(name.split("_")[1])
+                    continue
                 if not side or not name.startswith(
                     tuple(
                         side + "_" + s
@@ -208,6 +293,7 @@ class Body:
                         f"Unexpected collision {m.body(m.geom_bodyid[a]).name} / {name}"
                     )
                 self.touched.add(side)
+                self.contacts.add(name)
         mj.mj_forward(m, d)
         if self.peak_speed > 1 or self.peak_effort > 1:
             raise RuntimeError("Nominal speed or effort exceeded")

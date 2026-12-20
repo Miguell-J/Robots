@@ -36,12 +36,12 @@ def approach(body, distance):
         raise RuntimeError("Base outside station tolerance")
 
 
-def reach(body, side):
+def reach(body, side, fingertip="middle"):
     """Damped least squares for the fingertip, using a separate kinematic copy."""
     m = body.model
     d = mj.MjData(m)
     d.qpos[:] = body.data.qpos
-    hand = m.body(side + "_middle_3")
+    hand = m.body(f"{side}_{fingertip}_3")
     pad = body.data.geom(side + "_pad").xpos
     active = slice(0, 7) if side == "left" else slice(7, 14)
     q, v = body.q[active], body.v[active]

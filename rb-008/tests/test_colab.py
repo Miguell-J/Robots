@@ -120,3 +120,83 @@ class ColabTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             colab.select(self.root, self.work)
         self.assertEqual(colab.select(self.work, self.work), (0, None))
+
+
+class CurriculumTests(unittest.TestCase):
+    def test_upgrade_and_restart(self):
+        from missions import curriculum as flow
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "drive"
+            work = Path(tmp) / "local"
+            v1 = root / colab.DEST
+            previous = checkpoint(v1 / "run-a", 800)
+
+            def set_width(folder, n):
+                group = {"arms": {"mean": [0] * n}}
+                colab.report(
+                    folder / "statistics.json",
+                    new_embodiment=dict(state=group, action=group),
+                )
+
+            set_width(previous, 14)
+            colab.report(previous.parent / "start.json", offset=200)
+            colab.report(
+                v1 / "modelo.json",
+                steps=1000,
+                checkpoint=str(previous.relative_to(root)),
+            )
+            self.assertEqual(flow.select(root, work), (1000, previous))
+            called = []
+
+            def run(command, **kwargs):
+                folder = command[command.index("--out") + 1]
+                if "missions.grip" in command:
+                    colab.report(folder, gain=0.71)
+                elif "missions.practice" in command:
+                    (folder / "meta").mkdir(parents=True)
+                    colab.report(folder / "meta/scenarios.json", grip=0.71)
+                else:
+                    self.assertIn("missions.benchmark", command)
+                    folder.mkdir()
+                    colab.report(folder / "trials.json", trials=[])
+                    colab.report(
+                        folder / "results.json",
+                        controller="GR00T",
+                        total=24,
+                        passed=12,
+                        qualified=False,
+                    )
+
+            def train(command, env, job, dest, offset, interval, goal):
+                self.assertIn("--hands", command)
+                self.assertEqual(command[command.index("--from-weights") + 1], previous)
+                self.assertEqual(command[command.index("--steps") + 1], "4000")
+                self.assertEqual((offset, interval, goal), (1000, 2000, 5000))
+                called.append(dest)
+                for step in (2000, 4000):
+                    local = checkpoint(job, step)
+                    set_width(local, 42)
+                    path = colab.publish(local, dest)
+                    self.assertEqual(flow.select(root, work), (step + 1000, path))
+                return path
+
+            with (
+                patch.object(
+                    flow, "setup", return_value=(Path("repo"), Path("python"))
+                ) as setup,
+                patch.object(flow, "train", side_effect=train),
+                patch("missions.curriculum.subprocess.run", side_effect=run),
+                patch(
+                    "missions.curriculum.shutil.disk_usage",
+                    return_value=SimpleNamespace(free=100 * colab.GB),
+                ),
+            ):
+                flow.run_all(root, work, "fake")
+                flow.run_all(root, work, "fake")
+            self.assertEqual(len(called), 1)
+            setup.assert_called_once()
+            self.assertEqual(flow.baseline(root), previous)
+            result = json.loads((root / flow.VERSION / "modelo.json").read_text())
+            self.assertEqual(result["steps"], 5000)
+            self.assertFalse(result["qualified"])

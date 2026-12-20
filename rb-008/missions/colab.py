@@ -102,8 +102,8 @@ def publish(checkpoint, destination):
     return final
 
 
-def schedule(offset, free):
-    remaining = GOAL - offset
+def schedule(offset, free, goal=GOAL):
+    remaining = goal - offset
     if free < 14 * GB:
         raise RuntimeError(
             "Reserve pelo menos 14 GB livres no Drive para os pesos finais."
@@ -164,10 +164,10 @@ def setup(work):
     return repo, gp
 
 
-def train(command, env, run, destination, offset, interval):
+def train(command, env, run, destination, offset, interval, goal=GOAL):
     """Mirror the midpoint while training continues on local storage."""
     middle = run / f"checkpoint-{interval}"
-    final = run / f"checkpoint-{GOAL - offset}"
+    final = run / f"checkpoint-{goal - offset}"
     synced = middle == final
     with subprocess.Popen(command, env=env, start_new_session=True) as process:
         try:

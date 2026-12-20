@@ -40,6 +40,9 @@ def main():
         type=Path,
         help="Initialize a new run from a local checkpoint with a new optimizer",
     )
+    parser.add_argument(
+        "--hands", action="store_true", help="Use 14 arm plus 28 finger joints"
+    )
     parser.add_argument("--save-every", type=int, default=100)
     parser.add_argument(
         "--weights-only",
@@ -80,7 +83,13 @@ def main():
     ).strip()
     if revision != REVISION:
         parser.error(f"Use the tested NVIDIA source revision {REVISION}")
-    validate(args.data)
+    if args.hands:
+        from .body import UPPER
+        from .dexterity import INSTRUCTIONS
+
+        validate(args.data, UPPER, INSTRUCTIONS)
+    else:
+        validate(args.data)
     common = args_for_data(args.data)
     env = {
         **os.environ,
