@@ -57,6 +57,14 @@ Os dados servem para verificar a interface. O controlador de referência tem ace
 - O teste do adaptador usa uma política simulada. O notebook valida a decodificação pelo TorchCodec no ambiente de treino antes de carregar pesos. A execução em CUDA, o planejamento com Qwen e o ajuste real do GR00T ainda exigem validação em GPU.
 - O teste de desempenho local mediu cinco repetições de três trajetórias de 300 passos com `OPENBLAS_NUM_THREADS=1`. A mediana caiu de 0,734 para 0,650 s ao agrupar as reduções de velocidade e torque dos oito subpassos e evitar cópias de índices contíguos. O deslocamento final, os picos e a pontuação permaneceram idênticos no ensaio. O resultado depende da máquina.
 
+## Treino automático no Colab
+
+O [notebook de treino](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/treino.ipynb) executa uma versão fixa de [missions.colab](colab.py). Selecione A100 de 40 GB ou superior, habilite o segredo `HF_TOKEN` e execute a célula. Autorize o Drive no início. Use uma única sessão de treino. O bloqueio de execução simultânea vale apenas na mesma máquina.
+
+O programa gera 25 pares de demonstrações com distâncias determinísticas. Ele considera os pesos de `rb008-groot-v1` e os deste fluxo em `rb008-groot-auto`. Se encontrar apenas checkpoints ilegíveis, interrompe o treino e preserva a pasta. Uma nova etapa de ajuste usa um novo otimizador e um novo agendamento. O nome `checkpoint-N` registra os passos da etapa atual. Some o campo `offset` de `start.json` para obter o total acumulado. A gravação intermediária ocorre na metade dos passos restantes se houver 28 GB livres no Drive. Com menos de 14 GB, o treino para antes de instalar o GR00T.
+
+Se o Colab encerrar a sessão, execute novamente para recuperar o último conjunto de pesos persistido. A pasta temporária da máquina pode desaparecer na desconexão. O notebook não apaga os treinos anteriores. A gravação final usa `Meu Drive/Robbie/rb-008/rb008-groot-auto/modelo.json` para indicar o caminho relativo à pasta `rb-008`. As avaliações independentes usam a estação a 0,5 m. Confira os contatos em `eval-*/results.json`. A meta de passos e dois vídeos não estabelecem generalização.
+
 ## Recuperação de treino no Colab
 
 Se uma chamada a `missions.train` terminar com código 2, confira as linhas de diagnóstico acima do traceback. Uma pasta de saída existente sem `--resume` gera esse código antes de iniciar o treinamento. A montagem bem-sucedida do Drive não comprova que todos os arquivos sincronizaram.

@@ -10,6 +10,8 @@ Para explorar o conjunto, baixe [viewer.html](model/viewer.html) e abra o arquiv
 
 ## Missões simuladas
 
+[**Treinar o GR00T no Colab em uma célula**](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/treino.ipynb) · O ajuste para alcance dos braços usa 50 demonstrações, soma 1.000 passos e grava pesos e duas tentativas de contato no Drive.
+
 [Executar no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/missions.ipynb) · [Assistir à missão](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/mission.mp4) · [Guia de adaptação](missions/) · [Demonstrações](missions/sample/)
 
 O simulador de corpo inteiro usa os 69 eixos. Robbie anda até uma estação em posição conhecida, toca dois alvos na ordem pedida e recolhe os braços. O vídeo usa marcha de tripés e cinemática inversa. O notebook permite testar Qwen3-VL para interpretar a ordem e ajustar GR00T N1.7 para controlar os braços. Os pesos ajustados ainda precisam ser treinados e avaliados.
