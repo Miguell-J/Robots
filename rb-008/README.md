@@ -8,6 +8,12 @@ Robbie é um hexápode com dois braços e mãos articuladas. Os 69 eixos se dist
 
 Para explorar o conjunto, baixe [viewer.html](model/viewer.html) e abra o arquivo localmente em um navegador com WebGL 2. O visualizador inclui a geometria. Também há um [GLB em metros](model/rb-008.glb) para importar em ferramentas 3D.
 
+## Missões simuladas
+
+[Executar no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/missions.ipynb) · [Assistir à missão](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/mission.mp4) · [Guia de adaptação](missions/) · [Demonstrações](missions/sample/)
+
+O simulador de corpo inteiro usa os 69 eixos. Robbie anda até uma estação em posição conhecida, toca dois alvos na ordem pedida e recolhe os braços. O vídeo usa marcha de tripés e cinemática inversa. O notebook permite testar Qwen3-VL para interpretar a ordem e ajustar GR00T N1.7 para controlar os braços. Os pesos ajustados ainda precisam ser treinados e avaliados.
+
 ## Aprendizado de marcha
 
 ![Oitava geração da marcha do Robbie no MuJoCo](media/marcha.webp)
@@ -28,16 +34,16 @@ O controle dos tornozelos usa ganho derivativo de 8 N·m·s/rad. A busca penaliz
 
 ![Divisão dos 69 eixos do Robbie](docs/estrutura.png)
 
-A [documentação de engenharia](model/) descreve os três arquivos do mesmo robô. Para treino, use a base livre com os 45 eixos superiores fixos. **Com os braços baixos, girar a cintura a 90° causa interferência entre as mãos e os fêmures.** A trava do visualizador não atua no URDF.
+A [documentação de engenharia](model/) descreve os três arquivos do mesmo robô. O treino PPO de marcha usa 45 eixos superiores fixos. O adaptador de missões combina o URDF completo com a base livre em memória. **Com os braços baixos, girar a cintura a 90° causa interferência entre as mãos e os fêmures.** A trava do visualizador não atua no URDF.
 
 ## Teste local
 
-Execute a partir desta pasta com Python 3.12 em Linux.
+Execute a partir desta pasta com Python 3.12 e FFmpeg em Linux.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-missions.txt
 python -m unittest discover -s tests -v
 ```
 

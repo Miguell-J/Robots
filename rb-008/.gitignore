@@ -9,3 +9,4 @@ model/checks/poses.json
 docs/*.delivery.json
 docs/*.finalize*.json
 docs/*.browser-check.json
+missions/sample/meta/*stats.json

@@ -1,0 +1,22 @@
+{
+  "state": {
+    "arms": {
+      "start": 0,
+      "end": 14
+    }
+  },
+  "action": {
+    "arms": {
+      "start": 0,
+      "end": 14
+    }
+  },
+  "video": {
+    "front": {
+      "original_key": "observation.images.front"
+    }
+  },
+  "annotation": {
+    "human.task_description": {}
+  }
+}

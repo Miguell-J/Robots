@@ -52,6 +52,9 @@ A massa de 84,89 kg é uma hipótese herdada. A estimativa dos centros de massa 
 
 A [leitura pelo MuJoCo](checks/import.log) recuperou 84,89 kg e centro de massa em (0,03239, 0, 0,88387) m. O desvio frente ao cálculo independente foi inferior a 0,001 mm. O [teste de equilíbrio](../tests/test_rl.py) aplica a compensação estática e controle proporcional e derivativo por 10 s. Exige seis contatos, desvio da altura da pelve abaixo de 1 mm e alinhamento vertical acima de 0,999 em cada amostra de 20 ms.
 
+### Simulação com os 69 eixos
+O [adaptador de corpo inteiro](../missions/body.py) recupera a base flutuante e agrupa os três eixos coincidentes de cada ombro no braço, na sequência original Z, X, Y. O MuJoCo pode assim fundir os quatro referenciais vazios. O arquivo URDF completo permanece inalterado. O resultado tem 76 posições e 75 velocidades. Os [testes](../tests/test_missions.py) comparam centro de massa, massa, orientação dos ombros e cobertura dos índices de comando. A cintura é regulada para zero e os dedos permanecem abertos durante o alcance.
+
 ## Reconstrução
 
 O [gerador](src/model.py) usa [parâmetros em milímetros](parameters.json), um [esqueleto sem carcaça](src/reference.urdf) e [ajustes de pivôs e inércias](src/skeleton.py). Os STL estão em milímetros, o URDF usa metros e radianos e o GLB usa metros com Y para cima. O [inventário](components.csv) associa cada uma das 527 peças visuais a elo, material e malha.
