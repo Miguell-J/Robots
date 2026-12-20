@@ -54,7 +54,7 @@ Os dados servem para verificar a interface. O controlador de referência tem ace
 ## Verificações realizadas
 
 - O leitor oficial da NVIDIA processou os oito arquivos Parquet e calculou as estatísticas de estado, ação e ação relativa. O ffprobe contou os quadros de cada MP4.
-- O teste do adaptador usa uma política simulada. O notebook valida a decodificação pelo TorchCodec no ambiente de treino antes de carregar pesos. A execução em CUDA, o planejamento com Qwen e o ajuste real do GR00T ainda exigem validação em GPU.
+- O teste do adaptador usa uma política simulada. O notebook valida a decodificação pelo TorchCodec no ambiente de treino antes de carregar pesos. O [marco v1](../milestones/rb-008-groot-v1/) registra o ajuste do GR00T em A100 e a inferência nas duas tarefas. A avaliação usa instruções fixas e não mede o planejamento com Qwen.
 - O teste de desempenho local mediu cinco repetições de três trajetórias de 300 passos com `OPENBLAS_NUM_THREADS=1`. A mediana caiu de 0,734 para 0,650 s ao agrupar as reduções de velocidade e torque dos oito subpassos e evitar cópias de índices contíguos. O deslocamento final, os picos e a pontuação permaneceram idênticos no ensaio. O resultado depende da máquina.
 
 ## Treino automático no Colab

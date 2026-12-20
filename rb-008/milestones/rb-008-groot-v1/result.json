@@ -1,0 +1,53 @@
+{
+  "id": "rb-008-groot-v1",
+  "robot": "rb-008",
+  "model": "nvidia/GR00T-N1.7-3B",
+  "groot_commit": "83485ee431d67abd90f3d7032e917df368bef05f",
+  "notebook_commit": "a39c5812e07e8ee3ff80d6f2145ba4d8e3c3d0c5",
+  "runner_commit": "bcfe30348af5bdc3a752a19086e7e22bd70710c3",
+  "dataset": {
+    "episodes": 50,
+    "samples": 1875,
+    "arm_targets": 14,
+    "action_horizon": 16
+  },
+  "training": {
+    "device": "A100-SXM4-40GB",
+    "initial_steps": 200,
+    "optimizer_reset": true,
+    "additional_steps": 800,
+    "total_steps": 1000,
+    "mean_loss_this_run": 1.071493878364563,
+    "seconds_this_run": 378.5166,
+    "parameters": 3144016000,
+    "trainable_parameters": 1620515968
+  },
+  "evaluation": {
+    "simulator": "MuJoCo",
+    "station_m": 0.5,
+    "attempts": 2,
+    "contacts": {
+      "left": {
+        "success": true,
+        "video": true
+      },
+      "right": {
+        "success": true,
+        "video": true
+      }
+    }
+  },
+  "checkpoint": {
+    "directory": "checkpoint-800",
+    "files": {
+      "model-00002-of-00003.safetensors": 4970792616,
+      "model.safetensors.index.json": 104913,
+      "statistics.json": 4348020,
+      "embodiment_id.json": 2226,
+      "processor_config.json": 26341,
+      "model-00001-of-00003.safetensors": 4986649584,
+      "config.json": 2220,
+      "model-00003-of-00003.safetensors": 2618758696
+    }
+  }
+}

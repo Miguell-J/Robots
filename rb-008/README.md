@@ -14,7 +14,7 @@ Para explorar o conjunto, baixe [viewer.html](model/viewer.html) e abra o arquiv
 
 [Executar no Colab](https://colab.research.google.com/github/Miguell-J/Robots/blob/main/rb-008/notebooks/missions.ipynb) · [Assistir à missão](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/mission.mp4) · [Guia de adaptação](missions/) · [Demonstrações](missions/sample/)
 
-O simulador de corpo inteiro usa os 69 eixos. Robbie anda até uma estação em posição conhecida, toca dois alvos na ordem pedida e recolhe os braços. O vídeo usa marcha de tripés e cinemática inversa. O notebook permite testar Qwen3-VL para interpretar a ordem e ajustar GR00T N1.7 para controlar os braços. Os pesos ajustados ainda precisam ser treinados e avaliados.
+O simulador de corpo inteiro usa os 69 eixos. Robbie anda até uma estação em posição conhecida, toca dois alvos na ordem pedida e recolhe os braços. O vídeo usa marcha de tripés e cinemática inversa. O notebook permite testar Qwen3-VL para interpretar a ordem e ajustar GR00T N1.7 para controlar os braços. No [marco rb-008-groot-v1](milestones/rb-008-groot-v1/), o modelo ajustado completou as duas tentativas de contato a 0,50 m. [Assistir à comparação](https://raw.githubusercontent.com/Miguell-J/Robots/main/rb-008/media/rb-008-groot-v1.mp4).
 
 ## Aprendizado de marcha
 
