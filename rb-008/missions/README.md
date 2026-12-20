@@ -56,3 +56,22 @@ Os dados servem para verificar a interface. O controlador de referência tem ace
 - O leitor oficial da NVIDIA processou os oito arquivos Parquet e calculou as estatísticas de estado, ação e ação relativa. O ffprobe contou os quadros de cada MP4.
 - O teste do adaptador usa uma política simulada. O notebook valida a decodificação pelo TorchCodec no ambiente de treino antes de carregar pesos. A execução em CUDA, o planejamento com Qwen e o ajuste real do GR00T ainda exigem validação em GPU.
 - O teste de desempenho local mediu cinco repetições de três trajetórias de 300 passos com `OPENBLAS_NUM_THREADS=1`. A mediana caiu de 0,734 para 0,650 s ao agrupar as reduções de velocidade e torque dos oito subpassos e evitar cópias de índices contíguos. O deslocamento final, os picos e a pontuação permaneceram idênticos no ensaio. O resultado depende da máquina.
+
+## Recuperação de treino no Colab
+
+Se uma chamada a `missions.train` terminar com código 2, confira as linhas de diagnóstico acima do traceback. Uma pasta de saída existente sem `--resume` gera esse código antes de iniciar o treinamento. A montagem bem-sucedida do Drive não comprova que todos os arquivos sincronizaram.
+
+Na sessão atual, esta célula consulta o que o próprio Colab enxerga. Ela atualiza o código local e usa as variáveis do notebook sem alterar checkpoints.
+
+```python
+run("git", "pull", "--ff-only", cwd=root)
+!{py} -m missions.checkpoints "{out}"
+```
+
+| Resultado | Campos na célula de treino |
+| --- | --- |
+| O checkpoint mais recente tem pesos e arquivos de retomada | Mantenha `nome` e os mesmos dados. Marque `retomar`, deixe `pesos_iniciais` vazio e informe o total desejado de `passos`. |
+| Há pesos completos, mas falta o estado do otimizador | Escolha um `nome` novo, desmarque `retomar` e preencha `pesos_iniciais` com o caminho completo da pasta do checkpoint verificado. Os passos são adicionais. O otimizador e o agendamento recomeçam. |
+| Faltam partes dos pesos | Aguarde a sincronização e repita a verificação. Use uma pasta anterior verificada para iniciar um novo ajuste. Mantenha os originais intactos. |
+
+O diagnóstico confere o índice, os cabeçalhos, os tamanhos dos tensores e a presença dos arquivos de estado de uma GPU. Ele não desserializa o otimizador nem comprova a integridade de cada valor. Use apenas arquivos do seu próprio treino. A opção `somente_pesos` reduz o consumo de armazenamento e desativa a retomada completa. Reserve espaço para checkpoints temporários, estados do otimizador e a cópia final do modelo. Verifique tanto o disco do Colab quanto a cota do Drive. A célula de avaliação verifica o checkpoint mais recente antes de carregá-lo.

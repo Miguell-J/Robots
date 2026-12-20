@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .checkpoints import checkpoints, verify
 from .dataset import validate
 
 REVISION = "83485ee431d67abd90f3d7032e917df368bef05f"
@@ -32,14 +33,47 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--steps", type=int, default=100)
     parser.add_argument("--batch", type=int, default=4)
-    parser.add_argument("--resume", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--resume", action="store_true")
+    mode.add_argument(
+        "--from-weights",
+        type=Path,
+        help="Initialize a new run from a local checkpoint with a new optimizer",
+    )
+    parser.add_argument("--save-every", type=int, default=100)
+    parser.add_argument(
+        "--weights-only",
+        action="store_true",
+        help="Save space at the cost of optimizer resumption",
+    )
     args = parser.parse_args()
-    if min(args.steps, args.batch) < 1:
-        parser.error("Positive steps and batch size required")
-    if args.resume and (not args.out or not any(args.out.glob("checkpoint-*"))):
-        parser.error("No checkpoint in the requested output directory")
+    if min(args.steps, args.batch, args.save_every) < 1:
+        parser.error("Positive steps, batch size and save interval required")
+    if (args.resume or args.from_weights) and not args.out:
+        parser.error("Specify --out for training")
+    initial = BASE
     if args.out and args.out.exists() and not args.resume:
-        parser.error("Use a new output directory or resume an existing checkpoint")
+        parser.error(
+            f"A pasta {args.out} já existe. Verifique os checkpoints antes de retomar ou escolha um novo nome."
+        )
+    try:
+        if args.resume:
+            if args.weights_only:
+                parser.error("A retomada completa exige o estado do otimizador")
+            found = checkpoints(args.out)
+            if not found:
+                parser.error("Nenhum checkpoint para retomar")
+            if verify(found[0], resume=True) >= args.steps:
+                parser.error("A meta de passos já foi atingida")
+        elif args.from_weights:
+            step = verify(args.from_weights)
+            initial = str(args.from_weights.resolve())
+            print(
+                f"Pesos do passo {step}. Novo otimizador e contador de passos.",
+                flush=True,
+            )
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        parser.error(f"Checkpoint não utilizável neste modo. {exc}")
     repo = args.repo.resolve()
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], text=True, cwd=repo
@@ -67,7 +101,7 @@ def main():
         or torch.cuda.get_device_properties(0).total_memory < 39 * 1024**3
     ):
         parser.error("Use the 40 GB or larger fine-tuning profile")
-    for model in (BACKBONE, BASE):
+    for model in (BACKBONE,) if args.from_weights else (BACKBONE, BASE):
         hf_hub_download(repo_id=model, filename="config.json")
     # Decode a complete episode with the upstream loader before loading weights.
     from gr00t.data.dataset.lerobot_episode_loader import LeRobotEpisodeLoader
@@ -82,7 +116,7 @@ def main():
         "gr00t/experiment/launch_finetune.py",
         *common,
         "--base-model-path",
-        BASE,
+        initial,
         "--num-gpus",
         "1",
         "--global-batch-size",
@@ -92,7 +126,7 @@ def main():
         "--max-steps",
         str(args.steps),
         "--save-steps",
-        str(min(100, args.steps)),
+        str(min(args.save_every, args.steps)),
         "--save-total-limit",
         "2",
         "--dataloader-num-workers",
@@ -100,6 +134,8 @@ def main():
         "--num-shards-per-epoch",
         "8",
     ]
+    if args.weights_only:
+        command.append("--save-only-model")
     if args.resume:
         command.append("--resume-from-checkpoint")
     subprocess.run(command, cwd=repo, env=env, check=True)
